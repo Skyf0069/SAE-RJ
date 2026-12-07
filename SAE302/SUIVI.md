@@ -4,6 +4,7 @@
 
 ## 07/12/2026
 
+- **[J]** Fiche récap : section 3 refaite en **schéma relationnel façon Access** (SVG) · boîtes reliées sur la bonne ligne, clé dorée sur les PK, badge FK, cardinalités **1**/**∞** (roles→utilisateurs, serveurs→montages_suivis) et trait doré pointillé « somme de bits » entre privileges et roles. PDF régénéré.
 - **[J]** Fiche récap pour le RDV du 08/12 (PDF thème AMeTICE) : parcours de présentation, questions, schéma de la base (PK/FK), arborescence, timeline → `SAE302/fiche-recap-rdv-2026-12-08.pdf`.
 - **[J]** Système de **rapport de session** mis en place (modèle + thème AMeTICE dans `rapports/`), premier rapport généré en PDF. Règle ajoutée pour les deux côtés.
 - **[J]** Réponse à Q5 de Rayane : (1) IP à zéro devant → question pour le prof + accepter en normalisant en attendant ; (2) calcul des pourcentages → d'accord, collecte factice alignée ; (3) corrigé la page Statistiques (`try` par machine, ligne « Injoignable »).
