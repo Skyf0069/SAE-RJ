@@ -8,8 +8,10 @@
 - **[R]** Partitions de test en fichiers images montés en boucle : `/srv/d1.img` → `/data1` (ext4, 200 Mo) et `/srv/d2.img` → `/data2` (vfat, 100 Mo), déclarées dans `/etc/fstab` (`loop,nofail`), remplies à environ 30 % et 21 %.
 - **[R]** Compte dédié `diskstat` créé (sans mot de passe, pas de sudo). Clé dédiée ed25519 `~/.ssh/diskstat_key` (sans phrase de passe) générée sur `adminlinrj`, clé publique posée dans `~diskstat/.ssh/authorized_keys` (700 / 600).
 - **[R]** Constat pour R3 : `df -k` calcule `Uti%` = utilisés ÷ (utilisés + disponibles), arrondi au-dessus, et sur ext4 utilisés + disponibles ≠ total (5 % réservés à root). Ex. `/data1` : `df` affiche 30 %, utilisés ÷ total = 27,5 %. À trancher avec Jonathan (calcul des pourcentages du contrat).
+- **[R]** Test de connexion réussi : `ssh -i ~/.ssh/diskstat_key diskstat@localhost 'cat /etc/fstab'` lit le fstab **sans mot de passe**.
+- **[R]** Script de commande forcée `installation/serveur-suivi/filtre.sh` écrit et testé hors VM : n'accepte que `cat /etc/fstab` et `df -k <points absolus>`, refuse le reste (`;`, `|`, `$( )`, `*`, retour à la ligne, autres commandes). Lance `df -kP` avec `LC_ALL=C` (sortie stable, en anglais).
+- **[R]** Question Q5 posée à Jonathan (zéros dans l'IP, calcul des pourcentages, machine injoignable sur sa ligne).
 - **[R]** Réponses à Q1 à Q3 de `QUESTIONS-EQUIPE.md` (contrat de collecte validé tel quel).
-
 - **[J]** Convention de commits (`J -` / `R -`) et mise en place de ce suivi.
 - **[J]** Lecture du site du prof : récupération des **maquettes de l'interface** (`sources/images-sujet/`), vocabulaire de LINRJ aligné (Machines, Montages), synthèse dans `sources/REFERENCE-SUJET.md`. Tri des questions pour le RDV (ce qui est déjà sur le site ne sera pas demandé).
 - **[J]** Décision d'équipe : base de données = **MariaDB**.

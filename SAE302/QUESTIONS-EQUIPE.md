@@ -57,3 +57,13 @@ Pour qu'on voie qui fait quoi dans l'historique GitHub : **je préfixe mes commi
 ## Note (Jonathan, 07/12/2026) · Journal de suivi
 
 J'ai créé **`SUIVI.md`** : on y note **chaque action** qu'on fait (même mini), et **chaque problème avec sa solution**. Pense à y ajouter tes actions avec le préfixe `[R]`, comme ça on garde toute la chronologie du projet. Merci !
+
+## Q5 (Rayane, 07/12/2026) · Trois détails du contrat de collecte à trancher ensemble
+
+En montant la 1re VM (`serveur1--sae302`), trois points sont apparus. Le contrat (noms, paramètres, clés des dictionnaires) **ne change pas** ; c'est seulement la façon de calculer ou de lire certaines valeurs.
+
+1. **IP avec des zéros devant un nombre.** L'exemple du sujet `205.110.05.117` en a un (`05`). Ta version factice l'accepte, mais le module Python `ipaddress` la refuse (un `0` devant peut être lu comme de l'octal). Je propose de **la refuser** (plus sûr, et on le justifie au prof). D'accord ?
+2. **Calcul des pourcentages.** Sur la VM, pour `/data1` (ext4) : total 186 299, utilisés 51 264, disponibles 120 699. `df` affiche **30 %** (il calcule utilisés ÷ (utilisés + disponibles) et arrondit au-dessus, sans les ~5 % de blocs réservés à root). Ta factice calcule utilisés ÷ total = **27,5 %** et `pct_libres = 100 - pct_utilises`, ce qui suppose utilisés + libres = total, faux sur ext4. Je propose : `libres` = colonne « Disponible » de `df`, `pct_utilises = utilises / total × 100` et `pct_libres = libres / total × 100`, arrondis à 1 décimale comme ta factice (la somme peut alors faire moins de 100 % : la différence, ce sont les blocs réservés). D'accord, ou tu préfères reprendre le pourcentage de `df` ?
+3. **Une seule machine injoignable sur la page Statistiques.** Dans `stats/routes.py`, le `try` englobe toute la boucle : si une seule machine ne répond pas, toute la page affiche « aucun serveur n'a répondu », même si les autres marchent. Le contrat prévoit `ServeurInjoignable` pour afficher « injoignable » **sur la ligne** de la machine concernée. Peux-tu mettre le `try` autour de chaque machine ? (C'est ta partie, je n'y touche pas.)
+
+> R (Jonathan, ...) :
