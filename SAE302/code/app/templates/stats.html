@@ -2,17 +2,21 @@
 {% block titre %}Statistiques disque{% endblock %}
 {% block contenu %}
   <div class="dp-bonjour"><h2>Statistiques disque</h2>
-    <p>Occupation des partitions récupérée sur les serveurs supervisés.</p>
+    <p>Occupation des partitions récupérée sur les machines supervisées.</p>
   </div>
-  {% if erreur %}
-    <div class="dp-erreur" role="alert">⚠ {{ erreur }}</div>
+  {% if not machines %}
+    <div class="dp-erreur" role="alert">⚠ Aucune machine configurée. Ajoutez-en dans « Machines ».</div>
   {% else %}
     <div class="dp-carte" style="padding:0;overflow:hidden">
       <table class="dp-table">
-        <thead><tr><th>Serveur</th><th>Point de montage</th><th>Total (Ko)</th><th>Utilisé</th><th>%</th><th>Libre</th></tr></thead>
+        <thead><tr><th>Machine</th><th>Point de montage</th><th>Total (Ko)</th><th>Utilisé</th><th>%</th><th>Libre</th><th>%</th></tr></thead>
         <tbody>
           {% for l in lignes %}
-          <tr><td>{{ l.serveur }}</td><td>{{ l.point }}</td><td>{{ l.total }}</td><td>{{ l.utilises }}</td><td>{{ l.pct_utilises }} %</td><td>{{ l.libres }}</td></tr>
+            {% if l.injoignable %}
+              <tr class="dp-ligne-err"><td>{{ l.machine }}</td><td colspan="6">⚠ Injoignable</td></tr>
+            {% else %}
+              <tr><td>{{ l.machine }}</td><td>{{ l.point }}</td><td>{{ l.total }}</td><td>{{ l.utilises }}</td><td>{{ l.pct_utilises }} %</td><td>{{ l.libres }}</td><td>{{ l.pct_libres }} %</td></tr>
+            {% endif %}
           {% endfor %}
         </tbody>
       </table>

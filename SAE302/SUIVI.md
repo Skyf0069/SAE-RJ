@@ -4,6 +4,10 @@
 
 ## 07/12/2026
 
+- **[J]** Réponse à Q5 de Rayane : (1) IP à zéro devant → question pour le prof + accepter en normalisant en attendant ; (2) calcul des pourcentages → d'accord, collecte factice alignée ; (3) corrigé la page Statistiques (`try` par machine, ligne « Injoignable »).
+
+## 07/12/2026
+
 - **[R]** VM `serveur1--sae302` (Debian 13, `192.168.122.100`), 1er serveur suivi et VM application pour l'instant : `dosfstools` installé, `/etc/fstab` sauvegardé (`/etc/fstab.bak`).
 - **[R]** Partitions de test en fichiers images montés en boucle : `/srv/d1.img` → `/data1` (ext4, 200 Mo) et `/srv/d2.img` → `/data2` (vfat, 100 Mo), déclarées dans `/etc/fstab` (`loop,nofail`), remplies à environ 30 % et 21 %.
 - **[R]** Compte dédié `diskstat` créé (sans mot de passe, pas de sudo). Clé dédiée ed25519 `~/.ssh/diskstat_key` (sans phrase de passe) générée sur `adminlinrj`, clé publique posée dans `~diskstat/.ssh/authorized_keys` (700 / 600).

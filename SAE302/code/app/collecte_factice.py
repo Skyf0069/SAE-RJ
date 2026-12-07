@@ -34,7 +34,9 @@ def statistiques(ip: str, points: list[str]) -> list[dict]:
     res = []
     for p in points:
         d = exemple.get(p, dict(total=1000000, utilises=500000, libres=500000))
+        # % calculés par rapport au total (comme la vraie collecte de Rayane) :
+        # la somme peut faire < 100 % à cause des blocs réservés à root (ext4).
         pct_u = round(d["utilises"] / d["total"] * 100, 1)
-        res.append({"point": p, **d, "pct_utilises": pct_u,
-                    "pct_libres": round(100 - pct_u, 1)})
+        pct_l = round(d["libres"] / d["total"] * 100, 1)
+        res.append({"point": p, **d, "pct_utilises": pct_u, "pct_libres": pct_l})
     return res
