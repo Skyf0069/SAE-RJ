@@ -4,6 +4,20 @@
 
 ## 07/12/2026
 
+- **[R]** VM `serveur1--sae302` (Debian 13, `192.168.122.100`), 1er serveur suivi et VM application pour l'instant : `dosfstools` installé, `/etc/fstab` sauvegardé (`/etc/fstab.bak`).
+- **[R]** Partitions de test en fichiers images montés en boucle : `/srv/d1.img` → `/data1` (ext4, 200 Mo) et `/srv/d2.img` → `/data2` (vfat, 100 Mo), déclarées dans `/etc/fstab` (`loop,nofail`), remplies à environ 30 % et 21 %.
+- **[R]** Compte dédié `diskstat` créé (sans mot de passe, pas de sudo). Clé dédiée ed25519 `~/.ssh/diskstat_key` (sans phrase de passe) générée sur `adminlinrj`, clé publique posée dans `~diskstat/.ssh/authorized_keys` (700 / 600).
+- **[R]** Constat pour R3 : `df -k` calcule `Uti%` = utilisés ÷ (utilisés + disponibles), arrondi au-dessus, et sur ext4 utilisés + disponibles ≠ total (5 % réservés à root). Ex. `/data1` : `df` affiche 30 %, utilisés ÷ total = 27,5 %. À trancher avec Jonathan (calcul des pourcentages du contrat).
+- **[R]** Réponses à Q1 à Q3 de `QUESTIONS-EQUIPE.md` (contrat de collecte validé tel quel).
+
+### ⚠ Problème (R, 07/12) · SSH refuse la connexion à la VM (« REMOTE HOST IDENTIFICATION HAS CHANGED »)
+- **Problème** : l'empreinte de `192.168.122.101` gardée dans `known_hosts` ne correspondait plus (VM recréée / IP réattribuée).
+- **Solution** : suppression de l'ancienne entrée avec `ssh-keygen -R <IP>`, puis reconnexion et acceptation de la nouvelle empreinte. La bonne IP de la VM est `192.168.122.100`.
+
+### ⚠ Problème (R, 07/12) · `adminlinrj` n'est pas dans le fichier sudoers
+- **Problème** : `sudo` refusé pour `adminlinrj` (Debian ne le donne pas quand un mot de passe root est défini à l'installation).
+- **Solution** : passer en root avec `su -` pour les commandes d'administration.
+
 - **[J]** Convention de commits (`J -` / `R -`) et mise en place de ce suivi.
 - **[J]** Lecture du site du prof : récupération des **maquettes de l'interface** (`sources/images-sujet/`), vocabulaire de LINRJ aligné (Machines, Montages), synthèse dans `sources/REFERENCE-SUJET.md`. Tri des questions pour le RDV (ce qui est déjà sur le site ne sera pas demandé).
 - **[J]** Décision d'équipe : base de données = **MariaDB**.
