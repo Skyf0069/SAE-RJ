@@ -10,14 +10,6 @@
 - **[R]** Constat pour R3 : `df -k` calcule `Uti%` = utilisés ÷ (utilisés + disponibles), arrondi au-dessus, et sur ext4 utilisés + disponibles ≠ total (5 % réservés à root). Ex. `/data1` : `df` affiche 30 %, utilisés ÷ total = 27,5 %. À trancher avec Jonathan (calcul des pourcentages du contrat).
 - **[R]** Réponses à Q1 à Q3 de `QUESTIONS-EQUIPE.md` (contrat de collecte validé tel quel).
 
-### ⚠ Problème (R, 07/12) · SSH refuse la connexion à la VM (« REMOTE HOST IDENTIFICATION HAS CHANGED »)
-- **Problème** : l'empreinte de `192.168.122.101` gardée dans `known_hosts` ne correspondait plus (VM recréée / IP réattribuée).
-- **Solution** : suppression de l'ancienne entrée avec `ssh-keygen -R <IP>`, puis reconnexion et acceptation de la nouvelle empreinte. La bonne IP de la VM est `192.168.122.100`.
-
-### ⚠ Problème (R, 07/12) · `adminlinrj` n'est pas dans le fichier sudoers
-- **Problème** : `sudo` refusé pour `adminlinrj` (Debian ne le donne pas quand un mot de passe root est défini à l'installation).
-- **Solution** : passer en root avec `su -` pour les commandes d'administration.
-
 - **[J]** Convention de commits (`J -` / `R -`) et mise en place de ce suivi.
 - **[J]** Lecture du site du prof : récupération des **maquettes de l'interface** (`sources/images-sujet/`), vocabulaire de LINRJ aligné (Machines, Montages), synthèse dans `sources/REFERENCE-SUJET.md`. Tri des questions pour le RDV (ce qui est déjà sur le site ne sera pas demandé).
 - **[J]** Décision d'équipe : base de données = **MariaDB**.
@@ -30,3 +22,11 @@
 ### ⚠ Problème (J, 07/12) · Création du dépôt GitHub impossible depuis l'IA
 - **Problème** : l'API GitHub refusait la création du dépôt (`403 Resource not accessible by integration`).
 - **Solution** : Jonathan a créé le dépôt `SAE-RJ` à la main sur github.com, puis je l'ai attaché à ma session et rempli.
+
+### ⚠ Problème (R, 07/12) · SSH refuse la connexion à la VM (« REMOTE HOST IDENTIFICATION HAS CHANGED »)
+- **Problème** : l'empreinte de `192.168.122.101` gardée dans `known_hosts` ne correspondait plus (VM recréée / IP réattribuée).
+- **Solution** : suppression de l'ancienne entrée avec `ssh-keygen -R <IP>`, puis reconnexion et acceptation de la nouvelle empreinte. La bonne IP de la VM est `192.168.122.100`.
+
+### ⚠ Problème (R, 07/12) · `adminlinrj` n'est pas dans le fichier sudoers
+- **Problème** : `sudo` refusé pour `adminlinrj` (Debian ne le donne pas quand un mot de passe root est défini à l'installation).
+- **Solution** : passer en root avec `su -` pour les commandes d'administration.
