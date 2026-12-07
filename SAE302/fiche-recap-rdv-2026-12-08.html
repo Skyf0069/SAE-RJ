@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Fiche récap · SAÉ 3.02 · RDV 08/12</title><style>
+:root{--navy:#1b2a59;--gold:#cbb359;--bg:#f4f6f8;--ink:#2b2d31;--muted:#5b616b;--card:#ffffff;--line:#e2e5ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+.bar{background:var(--navy);color:#fff;padding:14px 32px;display:flex;align-items:center;gap:14px}
+.bar .t{font-weight:700;font-size:1.05rem;letter-spacing:.2px}
+.bar .r{margin-left:auto;opacity:.85;font-size:.82rem}
+.wrap{max-width:900px;margin:0 auto;padding:30px 36px 60px}
+h1{font-size:1.9rem;margin:0;color:var(--navy)}
+.sub{color:var(--muted);margin:4px 0 0}
+.rule{height:4px;width:130px;background:var(--gold);border-radius:2px;margin:12px 0 26px}
+h2{color:var(--navy);font-size:1.15rem;border-bottom:2px solid var(--gold);padding-bottom:6px;margin:30px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:12px 0;box-shadow:0 2px 6px rgba(27,42,89,.05)}
+ul{margin:8px 0 8px 0;padding-left:20px} li{margin:4px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{font-family:ui-monospace,Consolas,monospace;background:#0f1830;color:#e6e9f2;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.82rem;margin:8px 0}
+.pb{color:#991b1b;font-weight:700}.sol{color:#166534;font-weight:700}
+.pied{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:14px;margin-top:34px}
+@page{margin:0}
+.cols{display:flex;gap:14px;flex-wrap:wrap}
+.ol{counter-reset:s;list-style:none;padding:0;margin:0}
+.ol li{counter-increment:s;position:relative;padding:6px 0 6px 34px;margin:0}
+.ol li::before{content:counter(s);position:absolute;left:0;top:5px;width:22px;height:22px;background:var(--navy);color:#fff;border-radius:50%;text-align:center;font-size:.8rem;line-height:22px;font-weight:700}
+.q{background:#fff;border-left:3px solid var(--gold);padding:7px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.ent{border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:235px;flex:1;background:#fff;box-shadow:0 2px 6px rgba(27,42,89,.05)}
+.ent h3{margin:0;background:var(--navy);color:#fff;font-size:.9rem;padding:7px 12px;letter-spacing:.3px}
+.ent table{width:100%;border-collapse:collapse;font-size:.82rem}
+.ent td{padding:5px 12px;border-top:1px solid #eef0f4}
+.ent td.c{color:var(--muted);text-align:right;font-family:ui-monospace,monospace;font-size:.76rem}
+.pk{background:var(--gold);color:#3a2d00;font-weight:700;border-radius:4px;padding:0 5px;font-size:.72rem;margin-right:5px}
+.fk{background:#dde8fb;color:#1b3a7a;font-weight:700;border-radius:4px;padding:0 5px;font-size:.72rem;margin-right:5px}
+.uq{color:var(--muted);font-size:.72rem}
+.rel{font-size:.84rem;color:var(--ink)} .rel b{color:var(--navy)}
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--gold);margin-left:8px}
+.tl li{position:relative;padding:5px 0 10px 20px}
+.tl li::before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;background:var(--navy);border-radius:50%}
+.tl .d{font-weight:700;color:var(--navy)}
+</style></head>
+<body>
+  <div class="bar"><span class="t">SAÉ 3.02 · LINRJ</span><span class="r">Fiche récap · RDV M. Würbel · 08/12/2026</span></div>
+  <div class="wrap">
+    <h1>Fiche de présentation</h1>
+    <p class="sub">Jonathan BALBAS &amp; Rayane OUERTANI · ce que je montre + mes questions</p>
+    <div class="rule"></div>
+
+    <h2>1 · Mon parcours de présentation</h2>
+    <div class="card"><ol class="ol">
+      <li><b>La conception</b> : cahier des charges, architecture (structure du TP3 de R309), modèle de données, et les maquettes d'interface du prof qu'on suit.</li>
+      <li><b>L'application LINRJ qui tourne</b> : le tableau de bord, le menu (Machines · Montages · Statistiques · Utilisateurs), la page Statistiques qui gère déjà les erreurs (« Injoignable » par machine).</li>
+      <li><b>L'organisation en binôme</b> : dépôt GitHub commun, contrat de collecte figé entre nous, suivi et rapports de session (tout est tracé).</li>
+      <li><b>Les choix techniques</b> : base <b>MariaDB</b> ; collecte <b>SSH sécurisée</b> (compte dédié <code>diskstat</code>, clé dédiée, commande forcée qui n'autorise que <code>cat /etc/fstab</code> et <code>df -k</code>) ; architecture de test (1re VM déjà montée).</li>
+      <li><b>Mes questions</b> (ci-dessous).</li>
+    </ol></div>
+
+    <h2>2 · Mes questions pour le prof</h2>
+    <div class="card">
+      <div class="q">Date exacte du <b>rendu</b> ? Soutenance ou démo ?</div>
+      <div class="q">Qu'est-ce qu'on <b>rend</b> (code, doc, rapport) et <b>où</b> (AMeTICE, Git) ?</div>
+      <div class="q">Comment vérifiez-vous le <b>déploiement</b> « sur une machine quelconque » ? (script, paquet…)</div>
+      <div class="q">L'<b>architecture de test</b> : à livrer, décrire ou montrer ?</div>
+      <div class="q">La <b>collecte par SSH</b> (compte dédié + commande forcée) : vous validez cette approche ?</div>
+      <div class="q"><b>Mise en service</b> chez le client : provisionnement auto des serveurs, ou prérequis manuel ?</div>
+      <div class="q">Format des <b>IP</b> : accepter les zéros devant (ex. <code>205.110.05.117</code>) ou les refuser ?</div>
+    </div>
+
+    <h2>3 · Modèle de données (base MariaDB)</h2>
+    <div class="cols">
+      <div class="ent"><h3>privileges</h3><table>
+        <tr><td><span class="pk">PK</span>id</td><td class="c">INT · 1,2,4</td></tr>
+        <tr><td>nom</td><td class="c">VARCHAR(50)</td></tr></table></div>
+      <div class="ent"><h3>roles</h3><table>
+        <tr><td><span class="pk">PK</span>id</td><td class="c">INT · 1,2,3</td></tr>
+        <tr><td>nom</td><td class="c">VARCHAR(30)</td></tr>
+        <tr><td>privileges</td><td class="c">INT (somme de bits)</td></tr></table></div>
+      <div class="ent"><h3>utilisateurs</h3><table>
+        <tr><td><span class="pk">PK</span>id</td><td class="c">INT</td></tr>
+        <tr><td>nom <span class="uq">unique</span></td><td class="c">VARCHAR(30)</td></tr>
+        <tr><td>mot_de_passe</td><td class="c">VARCHAR(255) haché</td></tr>
+        <tr><td><span class="fk">FK</span>role_id</td><td class="c">→ roles.id</td></tr></table></div>
+      <div class="ent"><h3>serveurs <span style="font-weight:400;font-size:.8rem">(machines)</span></h3><table>
+        <tr><td><span class="pk">PK</span>id</td><td class="c">INT</td></tr>
+        <tr><td>nom <span class="uq">unique</span></td><td class="c">VARCHAR(50)</td></tr>
+        <tr><td>ip <span class="uq">unique</span></td><td class="c">VARCHAR(45)</td></tr></table></div>
+      <div class="ent"><h3>montages_suivis</h3><table>
+        <tr><td><span class="pk">PK</span>id</td><td class="c">INT</td></tr>
+        <tr><td><span class="fk">FK</span>serveur_id</td><td class="c">→ serveurs.id (CASCADE)</td></tr>
+        <tr><td>point</td><td class="c">VARCHAR(255)</td></tr></table></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <p class="rel"><b>Relations :</b> un <b>utilisateur</b> a un <b>rôle</b> (<code>utilisateurs.role_id → roles.id</code>). Une <b>machine</b> a plusieurs <b>montages suivis</b> (<code>montages_suivis.serveur_id → serveurs.id</code>, suppression en cascade). Un <b>rôle</b> porte une <b>somme de privilèges</b> (ET bit à bit : rôle 1 = 1, rôle 2 = 1+2 = 3, rôle 3 = 1+2+4 = 7).</p>
+      <p class="rel"><span class="pk">PK</span> clé primaire &nbsp; <span class="fk">FK</span> clé étrangère &nbsp; <span class="uq">unique</span> valeur unique</p>
+    </div>
+
+    <h2>4 · Squelette des fichiers (code/)</h2>
+    <div class="card"><pre>code/
+├── run.py                lance l'application
+├── config.py             configuration (base, secret)
+├── requirements.txt      dépendances (Flask, SQLAlchemy)
+└── app/
+    ├── __init__.py       create_app() : assemble et branche les modules
+    ├── models/           les 5 tables (privilege, role, utilisateur, serveur, montage)
+    ├── accueil/          tableau de bord      (blueprint + routes.py)
+    ├── auth/             connexion
+    ├── serveurs/         machines
+    ├── montages/         points de montage
+    ├── stats/            statistiques (récupère + gère les erreurs)
+    ├── utilisateurs/     comptes
+    ├── collecte_factice.py   fausses données (contrat de Rayane)
+    ├── templates/        le HTML (base.html + une page par vue)
+    └── static/           css (DESPRO), thème Skynium local, js</pre></div>
+
+    <h2>5 · Timeline</h2>
+    <ul class="tl">
+      <li><span class="d">Nov. 2026</span> · Conception : cahier des charges, architecture (TP3 R309), modèle de données, répartition.</li>
+      <li><span class="d">07/12 · Jonathan</span> · Dépôt commun SAE-RJ ; squelette LINRJ qui démarre ; thème Skynium + DESPRO ; page Statistiques avec gestion des erreurs.</li>
+      <li><span class="d">07/12 · Jonathan</span> · Lecture du site du prof + maquettes ; vocabulaire aligné ; décision MariaDB ; fiche de RDV.</li>
+      <li><span class="d">07/12 · Rayane</span> · 1re VM (partitions de test), compte <code>diskstat</code>, clé dédiée, <code>filtre.sh</code> (commande forcée), test SSH OK.</li>
+      <li><span class="d">08/12</span> · Rendez-vous avec M. Würbel (cette fiche).</li>
+      <li><span class="d">Suite</span> · Construire les pages selon les maquettes ; VM serveurs + vraie collecte (Rayane) ; rendu visé mi-janvier (à confirmer).</li>
+    </ul>
+
+    <p class="pied">SAÉ 3.02 Statistiques disque · LINRJ · Fiche de présentation du 08/12/2026</p>
+  </div>
+</body></html>
