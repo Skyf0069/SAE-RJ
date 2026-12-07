@@ -94,7 +94,7 @@ Dans `create_app`, la seule différence avec le TP3 est qu'on a cinq modules au 
 - Un droit se teste par un ET bit à bit : `role.privileges & 2` pour la gestion des serveurs.
 - Toutes les chaînes ont une **longueur** (`String(n)`), comme au TP3 : c'est obligatoire pour MariaDB et sans effet gênant pour SQLite. Le même code marche donc avec les deux bases.
 
-## Base de données : SQLite ou MariaDB ? (question Q27, non tranchée)
+## Base de données : **MariaDB** (décidé le 07/12/2026 ; aussi vu en R310)
 
 Le TP3 utilise **MariaDB** (`mariadb+mariadbconnector://qamu:qamu@localhost/produits`). L'équipe avait retenu **SQLite** (Q4). On pose la question à M. Würbel le 08/12. Grâce à SQLAlchemy, **le code Python est le même** : seule l'adresse de la base dans `config.py` change. Ce qui change vraiment, c'est l'installation et le déploiement (partie de Rayane).
 

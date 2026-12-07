@@ -5,8 +5,9 @@ BASEDIR = os.path.abspath(os.path.dirname(__file__))
 
 
 class Config:
-    # Base SQLite pour l'instant (SQLite ou MariaDB : question Q27 au prof).
-    # Pour MariaDB, il suffira de changer cette ligne (le code Python ne bouge pas).
+    # Base cible : MariaDB (décidé avec Rayane). En production, définir STATS_DB_URI, ex. :
+    #   mariadb+mariadbconnector://linrj:MOT_DE_PASSE@localhost/linrj
+    # Pour le développement local du web, SQLite suffit (même code, seule l'adresse change).
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         "STATS_DB_URI", "sqlite:///" + os.path.join(BASEDIR, "stats_disque.db"))
     SQLALCHEMY_TRACK_MODIFICATIONS = False

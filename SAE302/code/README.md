@@ -21,4 +21,4 @@ python run.py
 - `app/collecte_factice.py` : fausses données (contrat de l'interface de collecte, côté Rayane)
 - `app/templates/base.html` : gabarit commun · **thème Skynium (DESKY) + couche DESPRO**, servis en **local** (`app/static/skynium/style.css` et `logo.png` téléchargés de skynium.fr) → aucune dépendance réseau, l'appli reste déployable
 
-Base de données : **SQLite** pour l'instant (fichier `stats_disque.db`). Bascule MariaDB = changer `SQLALCHEMY_DATABASE_URI` dans `config.py`.
+Base de données : **MariaDB en cible** (décidé avec Rayane ; défini par `STATS_DB_URI`). Pour développer le web en local, **SQLite** suffit (même code, seule l'adresse change dans `config.py`).

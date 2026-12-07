@@ -28,7 +28,7 @@ Les fonctions de `code/app/collecte_factice.py` (`ip_valide`, `ping`, `montages_
 
 > R (Rayane, 07/12/2026) : **OK tel quel.** Les noms, paramètres et formats de retour me conviennent ; mon `collecte.py` les respectera à la lettre.
 
-## Q4 (Jonathan, 07/12/2026) · SQLite ou MariaDB ?
+## ✅ Q4 (Jonathan, 07/12/2026) · SQLite ou MariaDB ?
 
 On pose la question au prof le 08/12. Côté collecte ça ne change rien, mais côté installation/déploiement (ta partie) oui. Tu as une préférence ?
 
@@ -45,3 +45,5 @@ Merci pour tes réponses ! On est alignés :
 - Je te redonne la réponse du prof ici dès que je l'ai.
 
 Prochaine étape commune (C2) : le squelette Flask est déjà en place dans `SAE302/code/` (il démarre). Jette un œil quand tu veux.
+
+> **Décision (Jonathan + Rayane, 07/12/2026) : MariaDB.** On le revoit aussi en R310, donc autant rester cohérents et fidèles au TP3 de R309. Rayane gère l'installation (serveur, base, utilisateur, mot de passe en variable d'environnement). Pour le développement local du web, je peux rester en SQLite (même code, seule l'adresse dans `config.py` change). On en informe le prof au RDV, mais le choix de l'équipe est **MariaDB**.
