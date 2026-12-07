@@ -33,3 +33,15 @@ Les fonctions de `code/app/collecte_factice.py` (`ip_valide`, `ping`, `montages_
 On pose la question au prof le 08/12. Côté collecte ça ne change rien, mais côté installation/déploiement (ta partie) oui. Tu as une préférence ?
 
 > R (Rayane, 07/12/2026) : Je préfère **MariaDB**, comme au TP3 de R309. On attend la réponse du prof le 08/12 ; si c'est MariaDB, je gère l'installation (serveur, base, utilisateur, mot de passe en variable d'environnement) dans le script d'installation.
+
+---
+
+## Point de synchro (Jonathan, 07/12/2026)
+
+Merci pour tes réponses ! On est alignés :
+- **Contrat de collecte verrouillé** (ton OK sur Q3). Je développe le web dessus, tu écris `collecte.py` avec les mêmes signatures.
+- **Ta priorité** : les **VM serveurs** (ext4/ext3/vfat dans `/etc/fstab`, SSH par clé), puis la collecte (`df -k`). Tu peux coder et tester `collecte.py` en ligne de commande sur une VM avant même que tout soit prêt.
+- **MariaDB** noté. On confirme après le RDV avec M. Würbel (08/12, question Q27). Si c'est MariaDB, c'est toi qui gères l'install (serveur, base, utilisateur, mot de passe en variable d'environnement). En attendant, je développe en SQLite (le code Python est le même, seule l'adresse dans `config.py` change).
+- Je te redonne la réponse du prof ici dès que je l'ai.
+
+Prochaine étape commune (C2) : le squelette Flask est déjà en place dans `SAE302/code/` (il démarre). Jette un œil quand tu veux.
