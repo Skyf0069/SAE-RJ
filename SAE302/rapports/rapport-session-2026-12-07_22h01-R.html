@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Rapport de session · SAÉ 3.02 · LINRJ</title><style>
+:root{--navy:#1b2a59;--gold:#cbb359;--bg:#f4f6f8;--ink:#2b2d31;--muted:#5b616b;--card:#ffffff;--line:#e2e5ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+.bar{background:var(--navy);color:#fff;padding:14px 32px;display:flex;align-items:center;gap:14px}
+.bar .t{font-weight:700;font-size:1.05rem;letter-spacing:.2px}
+.bar .r{margin-left:auto;opacity:.85;font-size:.82rem}
+.wrap{max-width:900px;margin:0 auto;padding:30px 36px 60px}
+h1{font-size:1.9rem;margin:0;color:var(--navy)}
+.sub{color:var(--muted);margin:4px 0 0}
+.rule{height:4px;width:130px;background:var(--gold);border-radius:2px;margin:12px 0 26px}
+h2{color:var(--navy);font-size:1.15rem;border-bottom:2px solid var(--gold);padding-bottom:6px;margin:30px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:12px 0;box-shadow:0 2px 6px rgba(27,42,89,.05)}
+ul{margin:8px 0 8px 0;padding-left:20px} li{margin:4px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{font-family:ui-monospace,Consolas,monospace;background:#0f1830;color:#e6e9f2;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.82rem;margin:8px 0}
+.pb{color:#991b1b;font-weight:700}.sol{color:#166534;font-weight:700}
+.pied{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:14px;margin-top:34px}
+@page{margin:0}
+</style></head>
+<body>
+  <div class="bar"><span class="t">SAÉ 3.02 · LINRJ</span><span class="r">Rapport de session · 07/12/2026</span></div>
+  <div class="wrap">
+    <h1>Rapport de session n° 1</h1>
+    <p class="sub">07/12/2026, 22h01 · Côté Rayane (collecte, machines virtuelles, installation)</p>
+    <div class="rule"></div>
+
+    <h2>Résumé</h2>
+    <div class="card"><ul>
+      <li>Reprise du contexte du dépôt commun <strong>SAE-RJ</strong> et réponses aux questions de Jonathan (Q1 à Q4) : <strong>contrat de collecte validé tel quel</strong>, préférence <strong>MariaDB</strong> (devenue décision d'équipe).</li>
+      <li>Première machine virtuelle QamU <strong><code>serveur1--sae302</code></strong> (Debian 13, <code>192.168.122.100</code>) préparée comme <strong>machine suivie</strong> (et machine application pour l'instant).</li>
+      <li>Deux partitions de test déclarées dans <code>/etc/fstab</code> : <code>/data1</code> en <strong>ext4</strong> et <code>/data2</code> en <strong>vfat</strong>, remplies à 30 % et 21 %.</li>
+      <li>Collecte SSH sécurisée comme au TP5 de R202 : compte dédié <strong><code>diskstat</code></strong>, clé dédiée ed25519, <strong>commande forcée <code>filtre.sh</code></strong> qui n'autorise que <code>cat /etc/fstab</code> et <code>df -k</code>. Tous les tests (autorisés et refusés) sont conformes.</li>
+      <li>Question <strong>Q5</strong> posée à Jonathan (zéros dans l'IP, calcul des pourcentages, machine injoignable sur sa ligne) : points 2 et 3 réglés par Jonathan, point 1 posé au prof.</li>
+    </ul></div>
+
+    <h2>Déroulé détaillé</h2>
+    <div class="card">
+      <p><strong>1. Contexte et questions.</strong> Lecture du dépôt (règles communes, briefing, répartition, contrat <code>collecte_factice.py</code>). Réponses dans <code>QUESTIONS-EQUIPE.md</code> : VM en cours (seulement la 1re), collecte pas commencée, contrat OK tel quel, préférence MariaDB. Reprise du contexte d'une autre conversation IA (ancienne proposition d'interface abandonnée au profit du contrat de Jonathan).</p>
+      <p><strong>2. Accès à la VM.</strong> Connexion SSH bloquée par une ancienne empreinte dans <code>known_hosts</code> (voir problèmes). Vérification de la machine : nom <code>serveur1--sae302</code>, IP <code>192.168.122.100</code>, Debian 13 (trixie).</p>
+      <p><strong>3. Outils.</strong> <code>openssh-server</code> déjà présent, installation de <code>dosfstools</code> (pour formater en vfat). Sauvegarde de <code>/etc/fstab</code> en <code>/etc/fstab.bak</code>.</p>
+      <p><strong>4. Partitions de test.</strong> Plutôt que d'ajouter des disques, deux fichiers images (200 Mo et 100 Mo) créés avec <code>dd</code>, formatés en ext4 et vfat, puis déclarés dans <code>/etc/fstab</code> avec les options <code>loop,nofail</code> et montés sur <code>/data1</code> et <code>/data2</code>. Remplissage avec 50 Mo et 20 Mo pour avoir des pourcentages visibles.</p>
+      <p><strong>5. Constat pour R3 (statistiques).</strong> <code>df -k /data1</code> : total 186 299, utilisés 51 264, disponibles 120 699, <code>Uti%</code> 30 %. Or 51 264 ÷ 186 299 = 27,5 %. <code>df</code> calcule utilisés ÷ (utilisés + disponibles) et arrondit au-dessus ; sur ext4, utilisés + disponibles ≠ total à cause des ~5 % de blocs réservés à root. Décision avec Jonathan : pourcentages <strong>par rapport au total</strong>, arrondis à 1 décimale.</p>
+      <p><strong>6. Compte dédié.</strong> <code>diskstat</code> créé sans mot de passe, sans sudo (principe du moindre privilège).</p>
+      <p><strong>7. Clé dédiée.</strong> Paire ed25519 sans phrase de passe <code>~/.ssh/diskstat_key</code> générée sur <code>adminlinrj</code> (côté application). Clé publique copiée dans <code>/home/diskstat/.ssh/authorized_keys</code> (droits 700 / 600, propriétaire <code>diskstat</code>). Test : <code>cat /etc/fstab</code> lu sans mot de passe.</p>
+      <p><strong>8. Commande forcée.</strong> Script <code>/home/diskstat/bin/filtre.sh</code> (propriété root, 755, non modifiable par <code>diskstat</code>), aussi versionné dans <code>installation/serveur-suivi/filtre.sh</code>. Clé verrouillée par <code>command="/home/diskstat/bin/filtre.sh",restrict</code>. Tests sur la VM :</p>
+      <pre>cat /etc/fstab           → autorisé
+df -k /data1 /data2      → autorisé (sortie en anglais, format -P)
+ls                       → LINRJ : commande refusée
+cat /etc/shadow          → LINRJ : commande refusée
+df -k /; id              → LINRJ : commande refusée
+df -k / | sh             → LINRJ : commande refusée
+(sans commande)          → PTY allocation request failed + commande refusée</pre>
+      <p><strong>9. Suivi d'équipe.</strong> Adoption des règles de Jonathan (préfixe <code>R - </code> des commits, <code>SUIVI.md</code>, rapports de session) ; question Q5 rédigée et réglée en partie.</p>
+    </div>
+
+    <h2>Problèmes et solutions</h2>
+    <div class="card">
+      <p><span class="pb">Problème</span> SSH refuse la connexion : « REMOTE HOST IDENTIFICATION HAS CHANGED » pour <code>192.168.122.101</code>.<br>
+      <span class="sol">Solution</span> L'empreinte gardée dans <code>known_hosts</code> venait d'une ancienne machine à cette IP. Suppression avec <code>ssh-keygen -R &lt;IP&gt;</code>, puis acceptation de la nouvelle empreinte. La bonne IP est <code>192.168.122.100</code>.</p>
+      <p><span class="pb">Problème</span> <code>adminlinrj n'est pas dans le fichier sudoers</code>.<br>
+      <span class="sol">Solution</span> Debian ne donne pas <code>sudo</code> au premier compte quand un mot de passe root est défini. Passage en root avec <code>su -</code> (chemins complets, car <code>~</code> vaut alors <code>/root</code>).</p>
+      <p><span class="pb">Problème</span> <code>adduser</code> affiche seulement « usermod : aucun changement ».<br>
+      <span class="sol">Solution</span> Pas une erreur : sur Debian 13, <code>adduser</code> est silencieux. Vérifié avec <code>id diskstat</code>.</p>
+      <p><span class="pb">Problème</span> Les pourcentages de <code>df</code> ne correspondent pas au calcul de la collecte factice.<br>
+      <span class="sol">Solution</span> Choix commun (Q5) : pourcentages par rapport au total, à 1 décimale ; la somme peut faire moins de 100 % (blocs réservés).</p>
+    </div>
+
+    <h2>Commandes clés expliquées</h2>
+    <div class="card"><ul>
+      <li><code>hostname; ip -br a; head -2 /etc/os-release</code> : nom de la machine, adresses IP, version du système.</li>
+      <li><code>apt update &amp;&amp; apt install -y openssh-server dosfstools</code> : met à jour la liste des paquets puis installe le serveur SSH et les outils vfat.</li>
+      <li><code>cp /etc/fstab /etc/fstab.bak</code> : copie de secours avant modification.</li>
+      <li><code>dd if=/dev/zero of=/srv/d1.img bs=1M count=200</code> : crée un fichier de 200 Mo rempli de zéros (le « disque »).</li>
+      <li><code>mkfs.ext4 -F /srv/d1.img</code> / <code>mkfs.vfat /srv/d2.img</code> : crée le système de fichiers dans le fichier.</li>
+      <li><code>echo '/srv/d1.img /data1 ext4 loop,nofail 0 0' | tee -a /etc/fstab</code> : ajoute la ligne au fstab (<code>loop</code> = monter un fichier, <code>nofail</code> = la VM démarre même en cas d'échec).</li>
+      <li><code>systemctl daemon-reload; mount -a</code> : relit le fstab et monte tout ce qui ne l'est pas.</li>
+      <li><code>df -k /data1 /data2</code> : occupation en blocs de 1 Ko (total, utilisés, disponibles, %).</li>
+      <li><code>adduser --disabled-password --comment "" diskstat</code> : compte sans mot de passe, connexion par clé seulement.</li>
+      <li><code>ssh-keygen -t ed25519 -f ~/.ssh/diskstat_key -N "" -C "linrj-collecte"</code> : paire de clés dédiée sans phrase de passe.</li>
+      <li><code>chown -R diskstat:diskstat …/.ssh; chmod 700 …/.ssh; chmod 600 …/authorized_keys</code> : droits stricts exigés par SSH.</li>
+      <li><code>command="/home/diskstat/bin/filtre.sh",restrict</code> devant la clé : la clé ne peut lancer que le script, sans terminal ni tunnel. Le script lit <code>$SSH_ORIGINAL_COMMAND</code>, refuse tout caractère spécial, n'accepte que <code>cat /etc/fstab</code> et <code>df -k /chemin…</code>, et lance <code>LC_ALL=C df -kP</code>.</li>
+    </ul></div>
+
+    <h2>État et prochaines étapes</h2>
+    <div class="card"><ul>
+      <li><strong>R1</strong> : <code>serveur1</code> terminé et sécurisé. À faire : <code>serveur2</code> (avec une partition <strong>ext3</strong>), éventuellement <code>serveur3</code>, via un script unique qui refait les étapes 4 à 8.</li>
+      <li><strong>R2 / R3</strong> : écrire <code>code/app/collecte.py</code> (lecture du fstab filtrée ext2/ext3/ext4/vfat, <code>df -k</code>, <code>ServeurInjoignable</code>) en respectant le contrat, puis tester sur les VM.</li>
+      <li><strong>R4</strong> : <code>ip_valide</code> (zéros non significatifs : en attente de la réponse du prof) et <code>ping</code>.</li>
+      <li>RDV avec M. Würbel le 08/12 : réponses attendues sur la validation de la collecte SSH (Q11), le déploiement (Q9), l'architecture de test (Q10) et la mise en service chez le client.</li>
+    </ul></div>
+
+    <p class="pied">SAÉ 3.02 Statistiques disque · LINRJ · rapport de session · Rayane</p>
+  </div>
+</body></html>
