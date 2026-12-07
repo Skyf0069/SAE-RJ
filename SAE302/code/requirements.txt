@@ -1,0 +1,5 @@
+Flask>=3.0
+Flask-SQLAlchemy>=3.1
+Werkzeug>=3.0
+# Ajouts possibles selon les réponses du prof (Q14) :
+# Flask-Login, Flask-WTF, paramiko (collecte SSH, côté Rayane)

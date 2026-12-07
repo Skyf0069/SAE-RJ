@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un produit</title>
+</head>
+<body>
+    <h1>Nouveau produit</h1>
+    <form method="POST" action="{{ url_for('produits.add') }}">
+        <p><label>Référence : <input type="text" name="reference" maxlength="10" required></label></p>
+        <p><label>Désignation : <input type="text" name="designation" maxlength="50" required></label></p>
+        <p><label>Prix : <input type="text" name="prix" required></label></p>
+        <input type="submit" value="Ajouter">
+    </form>
+    <a href="{{ url_for('produits.index') }}">Retour</a>
+</body>
+</html>

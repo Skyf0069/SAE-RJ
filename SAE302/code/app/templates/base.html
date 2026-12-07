@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Accueil{% endblock %} · LINRJ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='skynium/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/despro.css') }}">
+</head>
+<body>
+  <header role="banner">
+    <div>
+      <img src="{{ url_for('static', filename='skynium/logo.png') }}" alt="LINRJ - Retour à l'accueil">
+      <a href="{{ url_for('accueil.index') }}"><p>LINRJ</p></a>
+    </div>
+    <nav role="navigation" aria-label="Navigation principale">
+      <ul id="main-nav">
+        <li><a href="{{ url_for('accueil.index') }}" class="{{ 'nav-actif' if request.blueprint=='accueil' }}">Accueil</a></li>
+        <li><a href="{{ url_for('serveurs.index') }}" class="{{ 'nav-actif' if request.blueprint=='serveurs' }}">Serveurs</a></li>
+        <li><a href="{{ url_for('montages.index') }}" class="{{ 'nav-actif' if request.blueprint=='montages' }}">Points de montage</a></li>
+        <li><a href="{{ url_for('stats.index') }}" class="{{ 'nav-actif' if request.blueprint=='stats' }}">Statistiques</a></li>
+        <li><a href="{{ url_for('utilisateurs.index') }}" class="{{ 'nav-actif' if request.blueprint=='utilisateurs' }}">Utilisateurs</a></li>
+        <li><a href="{{ url_for('auth.index') }}" class="{{ 'nav-actif' if request.blueprint=='auth' }}">Connexion</a></li>
+      </ul>
+      <button id="mobile-menu-icon" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="dp-wrap">
+      {% block contenu %}{% endblock %}
+    </div>
+  </main>
+
+  <div class="dp-pied">LINRJ · Linux Rayane Jonathan · SAÉ 3.02 Statistiques disque · squelette</div>
+  <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+</body>
+</html>

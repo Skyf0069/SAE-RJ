@@ -1,0 +1,16 @@
+/* Couche DESPRO : composants de tableau de bord, par-dessus le thème Skynium (style.css). */
+.dp-wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+main{padding:28px 0 56px}
+.dp-bonjour h2{margin:0 0 4px;color:var(--primary)}
+.dp-bonjour p{margin:0 0 22px;color:#5f5b6e}
+.dp-chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0 0 26px}
+.dp-chiffre{background:#fff;border:1px solid #e4e1ee;border-radius:14px;padding:18px 20px;
+  box-shadow:0 10px 30px -18px rgba(29,4,105,.35)}
+.dp-chiffre .v{font-size:2rem;font-weight:800;color:var(--primary);line-height:1}
+.dp-chiffre .l{font-size:.8rem;color:#5f5b6e;text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+.dp-carte{background:#fff;border:1px solid #e4e1ee;border-radius:14px;padding:22px 24px;
+  box-shadow:0 10px 30px -18px rgba(29,4,105,.35)}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;
+  background:#f1eff7;color:var(--secondary-texte,#A6008F);margin-bottom:10px}
+.dp-pied{max-width:1200px;margin:0 auto;padding:18px 20px;color:#5f5b6e;font-size:.8rem;border-top:1px solid #e4e1ee}
+#main-nav a.nav-actif{color:var(--secondary);font-weight:bold}

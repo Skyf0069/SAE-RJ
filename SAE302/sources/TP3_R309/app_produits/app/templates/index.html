@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Produits</title>
+</head>
+<body>
+    <h1>Liste des produits</h1>
+    <table border="1">
+        <tr><th>Référence</th><th>Désignation</th><th>Prix</th><th></th></tr>
+        {% for p in produits %}
+        <tr>
+            <td>{{ p.reference }}</td>
+            <td>{{ p.designation }}</td>
+            <td>{{ p.prix }}</td>
+            <td><a href="{{ url_for('produits.delete', reference=p.reference) }}">Supprimer</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <form method="GET" action="{{ url_for('produits.add_data') }}">
+        <input type="submit" value="Ajouter un produit">
+    </form>
+</body>
+</html>
