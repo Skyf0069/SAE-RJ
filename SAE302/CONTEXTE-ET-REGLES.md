@@ -21,6 +21,7 @@
 4. **Jamais de secrets dans le dépôt** : pas de mot de passe, pas de clé privée SSH. Les secrets passent par des variables d'environnement.
 5. **S'en tenir aux outils du sujet** : Flask, SQLAlchemy, et la collecte SSH comme au **TP5 de R202** (compte dédié, clé dédiée, commande forcée). Pas d'usine à gaz.
 6. **Une question pour l'autre ?** On l'écrit dans **`QUESTIONS-EQUIPE.md`**, et l'autre **répond directement dans le fichier**. Pas de question qui se perd.
+7. **Préfixe des commits sur ce dépôt** : Jonathan (son IA) commence chaque message de commit par **`J - `**, Rayane (son IA) par **`R - `**. Comme ça, on voit d'un coup d'œil qui a fait quelle mise à jour.
 
 ## Le contrat de collecte (le point de rendez-vous)
 

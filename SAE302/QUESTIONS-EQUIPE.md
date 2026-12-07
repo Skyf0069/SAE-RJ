@@ -47,3 +47,9 @@ Merci pour tes réponses ! On est alignés :
 Prochaine étape commune (C2) : le squelette Flask est déjà en place dans `SAE302/code/` (il démarre). Jette un œil quand tu veux.
 
 > **Décision (Jonathan + Rayane, 07/12/2026) : MariaDB.** On le revoit aussi en R310, donc autant rester cohérents et fidèles au TP3 de R309. Rayane gère l'installation (serveur, base, utilisateur, mot de passe en variable d'environnement). Pour le développement local du web, je peux rester en SQLite (même code, seule l'adresse dans `config.py` change). On en informe le prof au RDV, mais le choix de l'équipe est **MariaDB**.
+
+---
+
+## Note (Jonathan, 07/12/2026) · Convention de commits
+
+Pour qu'on voie qui fait quoi dans l'historique GitHub : **je préfixe mes commits par `J - `**, et de ton côté, mets **`R - `** devant les tiens. Merci !
