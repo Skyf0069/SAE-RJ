@@ -4,15 +4,11 @@
 {% block contenu %}
   <div class="dp-bonjour">
     <h2>Tableau de bord</h2>
-    <p>Vue d'ensemble de la supervision. Les fonctionnalités s'ajouteront ici.</p>
+    <p>Vue d'ensemble de la supervision des serveurs.</p>
   </div>
   <div class="dp-chiffres">
     <div class="dp-chiffre"><div class="v">{{ chiffres.serveurs }}</div><div class="l">Serveurs suivis</div></div>
     <div class="dp-chiffre"><div class="v">{{ chiffres.montages }}</div><div class="l">Points de montage</div></div>
     <div class="dp-chiffre"><div class="v">{{ chiffres.utilisateurs }}</div><div class="l">Utilisateurs</div></div>
-  </div>
-  <div class="dp-carte">
-    <span class="badge">Squelette</span>
-    <p>L'application démarre et la base de données est en place. Les pages (serveurs, montages, statistiques, utilisateurs) sont prêtes à être remplies au fur et à mesure.</p>
   </div>
 {% endblock %}

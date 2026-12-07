@@ -1,4 +1,4 @@
-# 💽 LINRJ — Statistiques disque (squelette)
+# 💽 LINRJ · Statistiques disque centralisées
 
 > **LINRJ** = Linux Rayane Jonathan (nom de l'application, provisoire).
 
