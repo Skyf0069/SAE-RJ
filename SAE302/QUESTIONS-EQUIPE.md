@@ -28,7 +28,7 @@ Les fonctions de `code/app/collecte_factice.py` (`ip_valide`, `ping`, `montages_
 
 > R (Rayane, 07/12/2026) : **OK tel quel.** Les noms, paramètres et formats de retour me conviennent ; mon `collecte.py` les respectera à la lettre.
 
-## ✅ Q4 (Jonathan, 07/12/2026) · SQLite ou MariaDB ?
+## Q4 (Jonathan, 07/12/2026) · SQLite ou MariaDB ?
 
 On pose la question au prof le 08/12. Côté collecte ça ne change rien, mais côté installation/déploiement (ta partie) oui. Tu as une préférence ?
 
