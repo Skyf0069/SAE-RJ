@@ -22,6 +22,7 @@
 5. **S'en tenir aux outils du sujet** : Flask, SQLAlchemy, et la collecte SSH comme au **TP5 de R202** (compte dédié, clé dédiée, commande forcée). Pas d'usine à gaz.
 6. **Une question pour l'autre ?** On l'écrit dans **`QUESTIONS-EQUIPE.md`**, et l'autre **répond directement dans le fichier**. Pas de question qui se perd.
 7. **Préfixe des commits sur ce dépôt** : Jonathan (son IA) commence chaque message de commit par **`J - `**, Rayane (son IA) par **`R - `**. Comme ça, on voit d'un coup d'œil qui a fait quelle mise à jour.
+8. **Suivi dans `SUIVI.md`** : on note **chaque action, même petite**, dans `SAE302/SUIVI.md` (avec la date, préfixe `[J]` ou `[R]`). Dès qu'il y a un **problème**, on l'écrit : le problème **et** la solution qui l'a réglé. C'est un réflexe, à faire sans y penser.
 
 ## Le contrat de collecte (le point de rendez-vous)
 

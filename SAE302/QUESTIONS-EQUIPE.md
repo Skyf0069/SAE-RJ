@@ -53,3 +53,7 @@ Prochaine étape commune (C2) : le squelette Flask est déjà en place dans `SAE
 ## Note (Jonathan, 07/12/2026) · Convention de commits
 
 Pour qu'on voie qui fait quoi dans l'historique GitHub : **je préfixe mes commits par `J - `**, et de ton côté, mets **`R - `** devant les tiens. Merci !
+
+## Note (Jonathan, 07/12/2026) · Journal de suivi
+
+J'ai créé **`SUIVI.md`** : on y note **chaque action** qu'on fait (même mini), et **chaque problème avec sa solution**. Pense à y ajouter tes actions avec le préfixe `[R]`, comme ça on garde toute la chronologie du projet. Merci !
