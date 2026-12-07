@@ -6,4 +6,4 @@ bp = Blueprint("montages", __name__, url_prefix="/montages")
 
 @bp.route("/")
 def index():
-    return render_template("placeholder.html", titre="Points de montage")
+    return render_template("placeholder.html", titre="Montages")

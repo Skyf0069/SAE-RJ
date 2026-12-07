@@ -16,8 +16,8 @@
     <nav role="navigation" aria-label="Navigation principale">
       <ul id="main-nav">
         <li><a href="{{ url_for('accueil.index') }}" class="{{ 'nav-actif' if request.blueprint=='accueil' }}">Accueil</a></li>
-        <li><a href="{{ url_for('serveurs.index') }}" class="{{ 'nav-actif' if request.blueprint=='serveurs' }}">Serveurs</a></li>
-        <li><a href="{{ url_for('montages.index') }}" class="{{ 'nav-actif' if request.blueprint=='montages' }}">Points de montage</a></li>
+        <li><a href="{{ url_for('serveurs.index') }}" class="{{ 'nav-actif' if request.blueprint=='serveurs' }}">Machines</a></li>
+        <li><a href="{{ url_for('montages.index') }}" class="{{ 'nav-actif' if request.blueprint=='montages' }}">Montages</a></li>
         <li><a href="{{ url_for('stats.index') }}" class="{{ 'nav-actif' if request.blueprint=='stats' }}">Statistiques</a></li>
         <li><a href="{{ url_for('utilisateurs.index') }}" class="{{ 'nav-actif' if request.blueprint=='utilisateurs' }}">Utilisateurs</a></li>
         <li><a href="{{ url_for('auth.index') }}" class="{{ 'nav-actif' if request.blueprint=='auth' }}">Connexion</a></li>
