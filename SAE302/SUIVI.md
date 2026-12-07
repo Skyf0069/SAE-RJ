@@ -4,6 +4,8 @@
 
 ## 07/12/2026
 
+- **[J]** Vérifié que la **base fonctionne** à l'instant T : l'appli démarre, crée les 5 tables (privileges, roles, serveurs, utilisateurs, montages_suivis), lecture **et** écriture OK (test en SQLite local, cible MariaDB identique).
+- **[J]** **J2 commencé · page de connexion (Log In seulement, pas d'inscription)** : les comptes sont créés par un admin dans l'appli (J5), pas d'auto-inscription publique. Ajout au modèle `Utilisateur` de `definir_mot_de_passe` / `verifie_mot_de_passe` (hachage **scrypt** via Werkzeug) et `par_nom`. Route `auth` : GET affiche le formulaire, POST vérifie et ouvre la session (sinon 401). Page `connexion.html` au thème DESPRO + petit style de formulaire. Testé : GET 200, mauvais mot de passe 401, bon mot de passe → redirection 302 vers l'accueil.
 - **[J]** Fiche récap : section 3 refaite en **schéma relationnel façon Access** (SVG) · boîtes reliées sur la bonne ligne, clé dorée sur les PK, badge FK, cardinalités **1**/**∞** (roles→utilisateurs, serveurs→montages_suivis) et trait doré pointillé « somme de bits » entre privileges et roles. PDF régénéré.
 - **[J]** Fiche récap pour le RDV du 08/12 (PDF thème AMeTICE) : parcours de présentation, questions, schéma de la base (PK/FK), arborescence, timeline → `SAE302/fiche-recap-rdv-2026-12-08.pdf`.
 - **[J]** Système de **rapport de session** mis en place (modèle + thème AMeTICE dans `rapports/`), premier rapport généré en PDF. Règle ajoutée pour les deux côtés.

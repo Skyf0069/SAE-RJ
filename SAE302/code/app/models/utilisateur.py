@@ -1,6 +1,7 @@
 """Comptes de l'application."""
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import String, ForeignKey
+from werkzeug.security import generate_password_hash, check_password_hash
 from app import db
 
 
@@ -15,6 +16,18 @@ class Utilisateur(db.Model):
     @staticmethod
     def liste():
         return Utilisateur.query.all()
+
+    def definir_mot_de_passe(self, en_clair):
+        """Enregistre le mot de passe sous forme hachée (jamais en clair en base)."""
+        self.mot_de_passe = generate_password_hash(en_clair)
+
+    def verifie_mot_de_passe(self, en_clair):
+        """Vrai si le mot de passe fourni correspond au haché stocké."""
+        return check_password_hash(self.mot_de_passe, en_clair)
+
+    @staticmethod
+    def par_nom(nom):
+        return db.session.query(Utilisateur).filter_by(nom=nom).first()
 
     @staticmethod
     def existe(nom):

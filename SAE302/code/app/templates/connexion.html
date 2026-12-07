@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Connexion{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour">
+    <h2>Connexion</h2>
+    <p>Accès réservé aux comptes de l'application.</p>
+  </div>
+  <div class="dp-carte dp-connexion">
+    {% if erreur %}<div class="dp-erreur" role="alert">{{ erreur }}</div>{% endif %}
+    <form method="post" class="dp-form">
+      <label for="nom">Identifiant</label>
+      <input type="text" id="nom" name="nom" autocomplete="username" required autofocus>
+      <label for="mot_de_passe">Mot de passe</label>
+      <input type="password" id="mot_de_passe" name="mot_de_passe" autocomplete="current-password" required>
+      <button type="submit" class="dp-btn">Se connecter</button>
+    </form>
+  </div>
+{% endblock %}
