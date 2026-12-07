@@ -4,6 +4,7 @@
 
 ## 07/12/2026
 
+- **[J]** Système de **rapport de session** mis en place (modèle + thème AMeTICE dans `rapports/`), premier rapport généré en PDF. Règle ajoutée pour les deux côtés.
 - **[J]** Réponse à Q5 de Rayane : (1) IP à zéro devant → question pour le prof + accepter en normalisant en attendant ; (2) calcul des pourcentages → d'accord, collecte factice alignée ; (3) corrigé la page Statistiques (`try` par machine, ligne « Injoignable »).
 
 ## 07/12/2026

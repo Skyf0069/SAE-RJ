@@ -67,3 +67,7 @@ En montant la 1re VM (`serveur1--sae302`), trois points sont apparus. Le contrat
 3. **Une seule machine injoignable sur la page Statistiques.** Dans `stats/routes.py`, le `try` englobe toute la boucle : si une seule machine ne répond pas, toute la page affiche « aucun serveur n'a répondu », même si les autres marchent. Le contrat prévoit `ServeurInjoignable` pour afficher « injoignable » **sur la ligne** de la machine concernée. Peux-tu mettre le `try` autour de chaque machine ? (C'est ta partie, je n'y touche pas.)
 
 > R (Jonathan, ...) :
+
+## Note (Jonathan, 07/12/2026) · Rapports de session
+
+Nouveau : à chaque **« fin de session »**, on fait un **rapport détaillé en PDF** (en plus du SUIVI.md), au **thème AMeTICE** (bleu `#1b2a59`, doré `#cbb359`, fond `#f4f6f8`). Tout est expliqué dans `rapports/README.md`, avec le modèle. Pense à faire les tiens côté `R` (nom : `rapport-session-DATE_HEURE-R.pdf`). J'ai mis le premier (le mien) dans `rapports/`.

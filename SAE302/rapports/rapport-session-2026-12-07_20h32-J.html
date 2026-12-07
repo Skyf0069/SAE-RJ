@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Rapport de session · SAÉ 3.02 · LINRJ</title><style>:root{--navy:#1b2a59;--gold:#cbb359;--bg:#f4f6f8;--ink:#2b2d31;--muted:#5b616b;--card:#ffffff;--line:#e2e5ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+.bar{background:var(--navy);color:#fff;padding:14px 32px;display:flex;align-items:center;gap:14px}
+.bar .t{font-weight:700;font-size:1.05rem;letter-spacing:.2px}
+.bar .r{margin-left:auto;opacity:.85;font-size:.82rem}
+.wrap{max-width:900px;margin:0 auto;padding:30px 36px 60px}
+h1{font-size:1.9rem;margin:0;color:var(--navy)}
+.sub{color:var(--muted);margin:4px 0 0}
+.rule{height:4px;width:130px;background:var(--gold);border-radius:2px;margin:12px 0 26px}
+h2{color:var(--navy);font-size:1.15rem;border-bottom:2px solid var(--gold);padding-bottom:6px;margin:30px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:12px 0;box-shadow:0 2px 6px rgba(27,42,89,.05)}
+ul{margin:8px 0 8px 0;padding-left:20px} li{margin:4px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{font-family:ui-monospace,Consolas,monospace;background:#0f1830;color:#e6e9f2;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.82rem;margin:8px 0}
+.pb{color:#991b1b;font-weight:700}.sol{color:#166534;font-weight:700}
+.pied{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:14px;margin-top:34px}
+@page{margin:0}</style></head>
+<body>
+  <div class="bar"><span class="t">SAÉ 3.02 · LINRJ</span><span class="r">Rapport de session · 07/12/2026</span></div>
+  <div class="wrap">
+    <h1>Rapport de session n° 1</h1>
+    <p class="sub">07/12/2026, 20h32 · Côté Jonathan (web + base de données)</p>
+    <div class="rule"></div>
+
+    <h2>Résumé</h2>
+    <div class="card"><ul>
+      <li>Mise en place du <strong>dépôt commun GitHub SAE-RJ</strong> (binôme avec Rayane) et sortie de la SAÉ 3.02 du dépôt personnel.</li>
+      <li>Montage du <strong>squelette de l'application LINRJ</strong> (Flask + SQLAlchemy, structure du TP3 de R309) : l'application démarre.</li>
+      <li>Thème <strong>Skynium (DESKY) + DESPRO</strong> servi en local, puis <strong>page Statistiques</strong> qui tente la récupération et gère les erreurs.</li>
+      <li>Lecture du <strong>site du prof</strong> : récupération des maquettes d'interface, alignement du vocabulaire (Machines, Montages), synthèse du sujet.</li>
+      <li>Décision d'équipe : base de données <strong>MariaDB</strong>. Préparation de la fiche de rendez-vous du 08/12.</li>
+    </ul></div>
+
+    <h2>Déroulé détaillé</h2>
+    <div class="card">
+      <p><strong>1. Dépôt commun.</strong> La SAÉ 3.02 devait être partagée avec Rayane sans lui donner accès au reste du dépôt personnel. Comme GitHub gère les droits par dépôt (pas par dossier), on a créé un dépôt séparé <code>SAE-RJ</code>. Toute la SAÉ 3.02 y a été déplacée (code, documentation, fichiers du cours), puis retirée du dépôt personnel pour éviter les doublons.</p>
+      <p><strong>2. Squelette LINRJ.</strong> L'application est bâtie sur la structure imposée (TP3 de R309) : une fonction <code>create_app()</code>, une configuration <code>config.py</code>, un module (blueprint) par domaine (accueil, auth, machines, montages, statistiques, utilisateurs), et cinq modèles SQLAlchemy (privilèges, rôles, utilisateurs, serveurs, montages) en <code>Mapped</code> / <code>mapped_column</code>. Un fichier <code>collecte_factice.py</code> fournit de fausses données au même format que la vraie collecte, pour développer le web sans attendre les machines virtuelles de Rayane.</p>
+      <p><strong>3. Interface.</strong> Le thème reprend l'identité Skynium (feuille de style et logo téléchargés et servis en local, pour que l'application reste déployable hors ligne), avec une couche « tableau de bord » (DESPRO). Les mentions de démonstration ont été retirées pour un rendu propre, en gardant des états honnêtes (« Aucune donnée pour le moment »).</p>
+      <p><strong>4. Page Statistiques.</strong> Elle interroge les machines et affiche l'occupation ; si une machine ne répond pas, elle affiche « Injoignable » sur sa ligne (correction demandée par Rayane), les autres machines s'affichant normalement.</p>
+      <p><strong>5. Cadrage sujet.</strong> Les deux pages du site de M. Würbel ont été lues. Elles définissent déjà les utilisateurs, rôles et privilèges, les systèmes de fichiers autorisés et les opérations ; elles restent muettes sur le rendu, le déploiement et la collecte SSH. Les cinq maquettes d'interface fournies par le prof ont été récupérées pour servir de référence, et le vocabulaire de LINRJ a été aligné (« Machines », « Montages »).</p>
+    </div>
+
+    <h2>Problèmes et solutions</h2>
+    <div class="card">
+      <p><span class="pb">Problème 1.</span> Impossible de créer le dépôt GitHub depuis l'assistant (<code>403 Resource not accessible by integration</code>).<br>
+      <span class="sol">Solution.</span> Jonathan a créé le dépôt <code>SAE-RJ</code> à la main sur github.com, puis l'assistant l'a attaché à sa session et rempli.</p>
+      <p><span class="pb">Problème 2.</span> La page Statistiques affichait une erreur globale dès qu'une seule machine ne répondait pas.<br>
+      <span class="sol">Solution.</span> Déplacer le <code>try/except ServeurInjoignable</code> à l'intérieur de la boucle, pour isoler chaque machine.</p>
+      <p><span class="pb">Problème 3 (contrat).</span> Le calcul des pourcentages d'occupation : sur ext4, <code>df</code> ignore les ~5 % de blocs réservés à root, donc utilisés + libres n'égalent pas le total.<br>
+      <span class="sol">Solution.</span> Calculer les pourcentages par rapport au <em>total</em> (la somme peut faire un peu moins de 100 %), et aligner la collecte factice sur ce calcul.</p>
+    </div>
+
+    <h2>Commandes clés expliquées</h2>
+    <div class="card">
+      <p>Récupérer la dernière version avant de travailler, puis publier :</p>
+      <pre>git -C /chemin/SAE-RJ pull        # récupère les changements de Rayane
+git add -A &amp;&amp; git commit -m "J - ..."  # enregistre (préfixe J - côté Jonathan)
+git push                          # publie sur GitHub</pre>
+      <p>Lancer l'application en local (une fois le dépôt cloné) :</p>
+      <pre>cd SAE302/code
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate   # environnement isolé
+pip install -r requirements.txt                       # installe Flask, SQLAlchemy
+python run.py                                          # démarre le serveur
+# puis ouvrir http://127.0.0.1:5000/</pre>
+      <p><code>create_app()</code> construit l'application et branche les blueprints ; <code>render_template("stats.html", ...)</code> remplit un gabarit HTML avec les données et renvoie la page au navigateur.</p>
+    </div>
+
+    <h2>État et prochaines étapes</h2>
+    <div class="card"><ul>
+      <li><strong>Rendez-vous M. Würbel le 08/12</strong> : fiche prête (avancement + questions non couvertes par le site + format des IP).</li>
+      <li>Côté Rayane : 1re VM, compte <code>diskstat</code>, clé dédiée et <code>filtre.sh</code> (commande forcée) faits ; reste les VM serveurs supplémentaires et la vraie collecte.</li>
+      <li>Côté Jonathan : construire les pages (Machines, Montages, Utilisateurs, Connexion) en suivant les maquettes du prof, au fur et à mesure des contraintes.</li>
+    </ul></div>
+
+    <p class="pied">SAÉ 3.02 Statistiques disque · LINRJ · Rapport de session n° 1 · Jonathan BALBAS</p>
+  </div>
+</body></html>
