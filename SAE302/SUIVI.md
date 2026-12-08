@@ -4,6 +4,7 @@
 
 ## 08/12/2026
 
+- **[J]** **VM application déployée** : `appli-linrj` (`192.168.122.134`, Debian 12 Minimal DOSI). MariaDB installé, base `linrj` + utilisateur créés. Code transféré par **SCP** (archive propre, pas de Git sur la VM). Appli lancée **sur MariaDB** : les 5 tables créées dans MariaDB. Page accessible dans le navigateur (`0.0.0.0:5000`), **connexion testée** avec un compte admin de test. Compte admin de la VM : `adminlinrj` (cohérent avec Rayane).
 - **[J]** Code nettoyé : commentaires de remplissage et renvois internes (TP3, tâches, « squelette ») retirés, **un petit commentaire simple sur chaque fonction**. Ajout de `GUIDE-DU-CODE.md` (chaque fichier et chaque fonction expliqués, + questions probables du prof). Appli re-testée : toutes les pages répondent.
 
 ## 07/12/2026
