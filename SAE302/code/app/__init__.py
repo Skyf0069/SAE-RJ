@@ -1,5 +1,5 @@
 """Crée l'application Flask et branche la base de données et les pages."""
-from flask import Flask
+from flask import Flask, session, redirect, url_for, request
 from flask_sqlalchemy import SQLAlchemy
 
 from config import Config
@@ -25,6 +25,16 @@ def create_app(config_class=Config):
     for bp in (bp_accueil + bp_auth + bp_serveurs + bp_montages
                + bp_stats + bp_utilisateurs):
         app.register_blueprint(bp)
+
+    @app.before_request
+    def exiger_connexion():
+        """Redirige vers la connexion si l'utilisateur n'a pas de session."""
+        ouvert = ("auth.index", "static")
+        if request.endpoint in ouvert or request.endpoint is None:
+            return None
+        if "utilisateur_id" not in session:
+            return redirect(url_for("auth.index"))
+        return None
 
     # Crée les tables si elles n'existent pas encore.
     with app.app_context():

@@ -20,7 +20,11 @@
         <li><a href="{{ url_for('montages.index') }}" class="{{ 'nav-actif' if request.blueprint=='montages' }}">Montages</a></li>
         <li><a href="{{ url_for('stats.index') }}" class="{{ 'nav-actif' if request.blueprint=='stats' }}">Statistiques</a></li>
         <li><a href="{{ url_for('utilisateurs.index') }}" class="{{ 'nav-actif' if request.blueprint=='utilisateurs' }}">Utilisateurs</a></li>
+        {% if session.get('utilisateur_id') %}
+        <li><a href="{{ url_for('auth.deconnexion') }}">Déconnexion ({{ session.get('utilisateur_nom') }})</a></li>
+        {% else %}
         <li><a href="{{ url_for('auth.index') }}" class="{{ 'nav-actif' if request.blueprint=='auth' }}">Connexion</a></li>
+        {% endif %}
       </ul>
       <button id="mobile-menu-icon" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
     </nav>

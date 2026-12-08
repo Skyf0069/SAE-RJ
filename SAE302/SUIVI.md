@@ -4,6 +4,7 @@
 
 ## 08/12/2026
 
+- **[J]** **J2 terminé** · ajout de la **déconnexion** (`/connexion/deconnexion`) et de la **protection des pages** : sans session, toute page redirige vers la connexion (`before_request`) ; la page de connexion reste accessible. En-tête : lien « Déconnexion (nom) » quand on est connecté. Parcours testé de bout en bout.
 - **[J]** Ajout de la **question réseau (Q28)** dans la fiche de RDV : faire communiquer les deux réseaux isolés (même plage `192.168.122.0/24` des deux côtés), options A (bridge) / B (routage) / C (NAT-redirection) / D (VPN) à cocher selon la réponse du prof.
 - **[J]** **VM application déployée** : `appli-linrj` (`192.168.122.134`, Debian 12 Minimal DOSI). MariaDB installé, base `linrj` + utilisateur créés. Code transféré par **SCP** (archive propre, pas de Git sur la VM). Appli lancée **sur MariaDB** : les 5 tables créées dans MariaDB. Page accessible dans le navigateur (`0.0.0.0:5000`), **connexion testée** avec un compte admin de test. Compte admin de la VM : `adminlinrj` (cohérent avec Rayane).
 - **[J]** Code nettoyé : commentaires de remplissage et renvois internes (TP3, tâches, « squelette ») retirés, **un petit commentaire simple sur chaque fonction**. Ajout de `GUIDE-DU-CODE.md` (chaque fichier et chaque fonction expliqués, + questions probables du prof). Appli re-testée : toutes les pages répondent.

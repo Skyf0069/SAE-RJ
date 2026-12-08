@@ -25,3 +25,10 @@ def index():
             "connexion.html",
             erreur="Identifiant ou mot de passe incorrect."), 401
     return render_template("connexion.html")
+
+
+@bp.route("/deconnexion")
+def deconnexion():
+    """Ferme la session et renvoie vers la page de connexion."""
+    session.clear()
+    return redirect(url_for("auth.index"))
