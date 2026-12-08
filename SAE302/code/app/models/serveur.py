@@ -20,3 +20,8 @@ class Serveur(db.Model):
     def existe(nom):
         """Vrai si un serveur de ce nom existe déjà."""
         return db.session.query(Serveur).filter_by(nom=nom).first() is not None
+
+    @staticmethod
+    def ip_existe(ip):
+        """Vrai si une machine utilise déjà cette adresse IP."""
+        return db.session.query(Serveur).filter_by(ip=ip).first() is not None

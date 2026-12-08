@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titre %}Machines{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour">
+    <h2>Machines</h2>
+    <p>Les serveurs supervisés (nom et adresse IP).</p>
+  </div>
+
+  <div class="dp-carte" style="margin-bottom:22px">
+    <h3 style="margin:0 0 12px">Ajouter une machine</h3>
+    <form method="post" action="{{ url_for('serveurs.ajouter') }}" class="dp-form-ligne">
+      <input type="text" name="nom" placeholder="Nom (ex. serveur1)" required>
+      <input type="text" name="ip" placeholder="Adresse IP (ex. 192.168.122.100)" required>
+      <button type="submit" class="dp-btn dp-btn-petit">Ajouter</button>
+    </form>
+  </div>
+
+  {% if serveurs %}
+  <div class="dp-carte" style="padding:0;overflow:hidden">
+    <table class="dp-table">
+      <thead><tr><th>Nom</th><th>Adresse IP</th><th>Modifier l'IP</th><th>Supprimer</th></tr></thead>
+      <tbody>
+        {% for s in serveurs %}
+        <tr>
+          <td>{{ s.nom }}</td>
+          <td>{{ s.ip }}</td>
+          <td>
+            <form method="post" action="{{ url_for('serveurs.modifier', serveur_id=s.id) }}" class="dp-form-ligne">
+              <input type="text" name="ip" value="{{ s.ip }}" required>
+              <button type="submit" class="dp-btn dp-btn-petit">Modifier</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="{{ url_for('serveurs.supprimer', serveur_id=s.id) }}">
+              <button type="submit" class="dp-btn dp-btn-petit dp-btn-danger">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="dp-carte"><p>Aucune machine pour l'instant. Ajoutez-en une ci-dessus.</p></div>
+  {% endif %}
+{% endblock %}

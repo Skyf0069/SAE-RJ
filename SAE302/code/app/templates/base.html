@@ -32,6 +32,13 @@
 
   <main>
     <div class="dp-wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="dp-flash dp-flash-{{ cat }}" role="status">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
       {% block contenu %}{% endblock %}
     </div>
   </main>
