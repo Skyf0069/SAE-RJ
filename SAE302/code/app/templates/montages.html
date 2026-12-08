@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block titre %}Montages{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour">
+    <h2>Points de montage</h2>
+    <p>Choisir une machine, puis suivre ou retirer ses points de montage.</p>
+  </div>
+
+  <div class="dp-carte" style="margin-bottom:22px">
+    <form method="get" action="{{ url_for('montages.index') }}" class="dp-form-ligne">
+      <label for="serveur">Machine :</label>
+      <select name="serveur" id="serveur" class="dp-select">
+        <option value="">— choisir —</option>
+        {% for s in serveurs %}
+        <option value="{{ s.id }}" {{ 'selected' if serveur and s.id == serveur.id }}>{{ s.nom }} ({{ s.ip }})</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="dp-btn dp-btn-petit">Afficher</button>
+    </form>
+  </div>
+
+  {% if serveur %}
+  <div class="dp-deux-colonnes">
+    <div class="dp-carte">
+      <h3 style="margin:0 0 12px">Points suivis</h3>
+      {% if suivis %}
+      <table class="dp-table"><tbody>
+        {% for m in suivis %}
+        <tr>
+          <td>{{ m.point }}</td>
+          <td style="text-align:right">
+            <form method="post" action="{{ url_for('montages.supprimer', montage_id=m.id) }}">
+              <button class="dp-btn dp-btn-petit dp-btn-danger">Retirer</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody></table>
+      {% else %}<p>Aucun point suivi pour cette machine.</p>{% endif %}
+    </div>
+
+    <div class="dp-carte">
+      <h3 style="margin:0 0 12px">Points disponibles</h3>
+      {% if disponibles %}
+      <table class="dp-table"><tbody>
+        {% for d in disponibles %}
+        <tr>
+          <td>{{ d.point }} <span class="dp-fs">{{ d.fs }}</span></td>
+          <td style="text-align:right">
+            <form method="post" action="{{ url_for('montages.ajouter', serveur_id=serveur.id) }}">
+              <input type="hidden" name="point" value="{{ d.point }}">
+              <button class="dp-btn dp-btn-petit">Suivre</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody></table>
+      {% else %}<p>Rien de plus à suivre.</p>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+{% endblock %}
