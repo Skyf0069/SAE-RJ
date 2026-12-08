@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Rapport de session · SAÉ 3.02 · LINRJ</title><style>
+:root{--navy:#1b2a59;--gold:#cbb359;--bg:#f4f6f8;--ink:#2b2d31;--muted:#5b616b;--card:#ffffff;--line:#e2e5ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+.bar{background:var(--navy);color:#fff;padding:14px 32px;display:flex;align-items:center;gap:14px}
+.bar .t{font-weight:700;font-size:1.05rem;letter-spacing:.2px}
+.bar .r{margin-left:auto;opacity:.85;font-size:.82rem}
+.wrap{max-width:900px;margin:0 auto;padding:30px 36px 60px}
+h1{font-size:1.9rem;margin:0;color:var(--navy)}
+.sub{color:var(--muted);margin:4px 0 0}
+.rule{height:4px;width:130px;background:var(--gold);border-radius:2px;margin:12px 0 26px}
+h2{color:var(--navy);font-size:1.15rem;border-bottom:2px solid var(--gold);padding-bottom:6px;margin:30px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:12px 0;box-shadow:0 2px 6px rgba(27,42,89,.05)}
+ul{margin:8px 0 8px 0;padding-left:20px} li{margin:4px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{font-family:ui-monospace,Consolas,monospace;background:#0f1830;color:#e6e9f2;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.82rem;margin:8px 0}
+.pb{color:#991b1b;font-weight:700}.sol{color:#166534;font-weight:700}
+.pied{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:14px;margin-top:34px}
+@page{margin:0}
+</style></head>
+<body>
+  <div class="bar"><span class="t">SAÉ 3.02 · LINRJ</span><span class="r">Rapport de session · 08/12/2026</span></div>
+  <div class="wrap">
+    <h1>Rapport de session n° 2</h1>
+    <p class="sub">08/12/2026, 09h51 · Côté Rayane (collecte, machines virtuelles, installation)</p>
+    <div class="rule"></div>
+
+    <h2>Résumé</h2>
+    <div class="card"><ul>
+      <li>Écriture du script <strong><code>preparer-serveur.sh</code></strong> : prépare une machine suivie en une seule commande (les étapes faites à la main sur <code>serveur1</code>).</li>
+      <li>Création de la 2e VM <strong><code>serveur2-sae302</code></strong> (Debian 13) et préparation avec le script, réussie du premier coup : <code>/data1</code> en ext4 et <code>/data2</code> en <strong>ext3</strong>.</li>
+      <li>Tests <strong>par le réseau</strong>, depuis <code>serveur1</code> vers <code>serveur2</code> : lecture autorisée (<code>cat /etc/fstab</code>, <code>df -k</code>), tout le reste refusé.</li>
+      <li><strong>R1 (architecture de test) terminé</strong> : 2 machines suivies couvrant ext4, ext3 et vfat, collecte SSH limitée à la lecture.</li>
+      <li>Problème identifié : les <strong>IP changent</strong> d'un jour à l'autre (DHCP). IP fixes prévues après la réponse du prof à Q28.</li>
+    </ul></div>
+
+    <h2>Déroulé détaillé</h2>
+    <div class="card">
+      <p><strong>1. Script de préparation.</strong> Les étapes faites à la main sur <code>serveur1</code> (outils, sauvegarde du fstab, partitions de test, compte <code>diskstat</code>, <code>filtre.sh</code>, clé verrouillée) sont regroupées dans <code>installation/serveur-suivi/preparer-serveur.sh</code>. Il prend 2 arguments : la clé publique de collecte et le type de la 2e partition (ext3 par défaut, ext2 ou vfat). Il s'arrête à la première erreur (<code>set -eu</code>) et peut être relancé sans danger (ce qui existe déjà n'est pas refait).</p>
+      <p><strong>2. Création de <code>serveur2</code>.</strong> Nouvelle VM QamU <code>serveur2-sae302</code> installée de zéro (pas un clone, pour ne pas copier l'identité SSH de <code>serveur1</code>). Debian 13, IP <code>192.168.122.102</code> à la création.</p>
+      <p><strong>3. Téléchargement et lecture du script.</strong> Le dépôt étant public, le script est récupéré avec <code>wget</code> depuis <code>raw.githubusercontent.com</code>, puis lu avec <code>less</code> avant d'être lancé en root (réflexe de sécurité).</p>
+      <p><strong>4. Exécution.</strong> <code>sh preparer-serveur.sh "ssh-ed25519 … linrj-collecte" ext3</code> : les 5 étapes passent. Vérification affichée par le script :</p>
+      <pre>/srv/d1.img /data1 ext4 loop,nofail 0 0
+/srv/d2.img /data2 ext3 loop,nofail 0 0
+/dev/loop0  186299  51264  120699  30% /data1
+/dev/loop1   90333  20592   64621  25% /data2
+-rwxr-xr-x root     root     … filtre.sh
+-rw------- diskstat diskstat 144 authorized_keys</pre>
+      <p>La partition ext3 de 100 Mo n'offre que 90 333 blocs (journal et blocs réservés à root), contre 102 182 pour la vfat de <code>serveur1</code> : pour les mêmes 20 Mo, <code>df</code> affiche 25 % au lieu de 21 %.</p>
+      <p><strong>5. Tests par le réseau.</strong> Depuis <code>serveur1</code> (compte <code>adminlinrj</code>, qui détient la clé privée), vers <code>serveur2</code> :</p>
+      <pre>cat /etc/fstab        → autorisé (ligne ext3 visible, UUID propres à serveur2)
+df -k /data1 /data2   → autorisé (titres en anglais, format -P)
+ls                    → LINRJ : commande refusée
+df -k /; id           → LINRJ : commande refusée
+(sans commande)       → PTY allocation request failed + commande refusée</pre>
+      <p><strong>6. Point avec Jonathan.</strong> Lecture de ses avancées : pages Machines, Utilisateurs et Montages faites, VM application <code>appli-linrj</code> déployée sur MariaDB, sur <strong>son</strong> réseau QamU. Les deux réseaux sont isolés et utilisent la même plage <code>192.168.122.0/24</code> : question Q28 posée au prof. Quand les réseaux seront reliés, la clé de collecte sera générée sur <code>appli-linrj</code> et posée sur les serveurs en relançant <code>preparer-serveur.sh</code>.</p>
+    </div>
+
+    <h2>Problèmes et solutions</h2>
+    <div class="card">
+      <p><span class="pb">Problème</span> <code>wget</code> enregistre le script sous <code>preparer-serveur.sh.1</code>, et <code>less</code> ouvre l'ancienne version.<br>
+      <span class="sol">Solution</span> Un fichier du même nom existait déjà et <code>wget</code> n'écrase jamais. Remplacement avec <code>mv -f preparer-serveur.sh.1 preparer-serveur.sh</code>.</p>
+      <p><span class="pb">Problème</span> Les IP des VM ont changé depuis la veille : <code>serveur1</code> est passé de <code>.100</code> à <code>.101</code>, et <code>serveur2</code> (<code>.102</code> à la création) a pris <code>.100</code>.<br>
+      <span class="sol">Solution</span> Les IP sont attribuées par DHCP et peuvent changer à chaque démarrage. Provisoirement : vérifier avec <code>ip -br a</code> à chaque séance. IP fixes à mettre en place après la réponse du prof à Q28, pour ne pas refaire le réseau deux fois. Cela explique aussi l'erreur <code>known_hosts</code> de la veille sur <code>.101</code>.</p>
+    </div>
+
+    <h2>Commandes clés expliquées</h2>
+    <div class="card"><ul>
+      <li><code>wget https://raw.githubusercontent.com/…/preparer-serveur.sh</code> : télécharge le fichier brut depuis le dépôt GitHub.</li>
+      <li><code>less preparer-serveur.sh</code> : lit le script sans l'exécuter (<code>q</code> pour quitter).</li>
+      <li><code>mv -f a b</code> : renomme <code>a</code> en <code>b</code> en écrasant <code>b</code> sans question.</li>
+      <li><code>sh preparer-serveur.sh "&lt;clé publique&gt;" ext3</code> : lance le script ; les guillemets gardent la clé (qui contient des espaces) en un seul argument.</li>
+      <li><code>set -eu</code> (dans le script) : arrêt à la première erreur ou variable non définie.</li>
+      <li><code>ssh -i ~/.ssh/diskstat_key diskstat@&lt;IP&gt; 'df -k /data1 /data2'</code> : interroge une machine suivie, comme le fera <code>collecte.py</code>.</li>
+      <li><code>hostname; ip -br a | grep enp1s0</code> : nom de la machine et IP de sa carte réseau.</li>
+    </ul></div>
+
+    <h2>État et prochaines étapes</h2>
+    <div class="card"><ul>
+      <li><strong>R1 terminé</strong> : <code>serveur1--sae302</code> (<code>.101</code>, ext4 + vfat) et <code>serveur2-sae302</code> (<code>.100</code>, ext4 + ext3), IP du 08/12 au matin.</li>
+      <li><strong>Suite : <code>code/app/collecte.py</code></strong>, fonction par fonction : connexion SSH et <code>ServeurInjoignable</code>, <code>montages_disponibles</code> (R2), <code>statistiques</code> avec pourcentages par rapport au total (R3), <code>ip_valide</code> et <code>ping</code> (R4).</li>
+      <li>À récupérer du RDV avec M. Würbel : Q28 (liaison des réseaux), Q11 (collecte SSH validée), Q9 (installation vérifiée comment), zéros dans l'IP, mise en service chez le client.</li>
+      <li>Après Q28 : IP fixes sur les serveurs, puis clé de collecte générée sur <code>appli-linrj</code>.</li>
+    </ul></div>
+
+    <p class="pied">SAÉ 3.02 Statistiques disque · LINRJ · rapport de session · Rayane</p>
+  </div>
+</body></html>
