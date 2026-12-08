@@ -2,6 +2,10 @@
 
 > Journal chronologique de nos actions, côté **Jonathan (J)** et **Rayane (R)**. On note **chaque action, même petite**, avec la date. Dès qu'il y a un **problème**, on l'écrit ici : le problème **et** la solution qui l'a réglé. Les entrées récentes en haut.
 
+## 08/12/2026
+
+- **[J]** Code nettoyé : commentaires de remplissage et renvois internes (TP3, tâches, « squelette ») retirés, **un petit commentaire simple sur chaque fonction**. Ajout de `GUIDE-DU-CODE.md` (chaque fichier et chaque fonction expliqués, + questions probables du prof). Appli re-testée : toutes les pages répondent.
+
 ## 07/12/2026
 
 - **[J]** Vérifié que la **base fonctionne** à l'instant T : l'appli démarre, crée les 5 tables (privileges, roles, serveurs, utilisateurs, montages_suivis), lecture **et** écriture OK (test en SQLite local, cible MariaDB identique).

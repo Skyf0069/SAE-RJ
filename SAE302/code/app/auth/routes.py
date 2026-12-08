@@ -1,7 +1,7 @@
-"""Module « Connexion » (J2) : page de connexion.
+"""Page de connexion (identifiant + mot de passe).
 
 Pas d'inscription publique : les comptes sont créés par un administrateur
-dans l'application (tâche J5), le premier admin à l'installation (tâche R5).
+dans l'application.
 """
 from flask import (Blueprint, render_template, request, redirect,
                    url_for, session)
@@ -12,6 +12,7 @@ bp = Blueprint("auth", __name__, url_prefix="/connexion")
 
 @bp.route("/", methods=["GET", "POST"])
 def index():
+    """Affiche le formulaire et ouvre la session si les identifiants sont bons."""
     if request.method == "POST":
         nom = request.form.get("nom", "").strip()
         mot_de_passe = request.form.get("mot_de_passe", "")

@@ -1,15 +1,13 @@
-"""Configuration de l'application (comme au TP3 de R309)."""
+"""Configuration de l'application : adresse de la base et clé de session."""
 import os
 
 BASEDIR = os.path.abspath(os.path.dirname(__file__))
 
 
 class Config:
-    # Base cible : MariaDB (décidé avec Rayane). En production, définir STATS_DB_URI, ex. :
-    #   mariadb+mariadbconnector://linrj:MOT_DE_PASSE@localhost/linrj
-    # Pour le développement local du web, SQLite suffit (même code, seule l'adresse change).
+    # MariaDB en production (variable STATS_DB_URI), SQLite en local par défaut.
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         "STATS_DB_URI", "sqlite:///" + os.path.join(BASEDIR, "stats_disque.db"))
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    # Clé de session : jamais en dur en production (variable d'environnement).
+    # Clé qui signe les sessions (à mettre en variable d'environnement en production).
     SECRET_KEY = os.environ.get("STATS_SECRET", "dev-a-changer-en-production")

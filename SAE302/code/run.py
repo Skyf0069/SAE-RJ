@@ -1,4 +1,4 @@
-"""Point de départ : crée et lance l'application."""
+"""Lance l'application LINRJ."""
 from app import create_app
 from config import Config
 

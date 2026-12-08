@@ -1,23 +1,25 @@
-"""Collecte FACTICE : mêmes fonctions que app/collecte.py (côté Rayane),
-mais renvoie de fausses données, pour développer le web sans les vraies VM.
-À remplacer par la vraie collecte de Rayane (tâche J10)."""
+"""Collecte factice : mêmes fonctions que la vraie collecte de Rayane, mais
+renvoie de fausses données pour développer le web sans les machines."""
 import re
 
 
 class ServeurInjoignable(Exception):
-    """Levée quand un serveur ne répond pas en SSH."""
+    """Erreur levée quand un serveur ne répond pas."""
 
 
 def ip_valide(texte: str) -> bool:
+    """Vrai si le texte est une adresse IPv4 correcte (4 nombres de 0 à 255)."""
     return re.fullmatch(r"(\d{1,3}\.){3}\d{1,3}", texte or "") is not None \
         and all(0 <= int(o) <= 255 for o in texte.split("."))
 
 
 def ping(ip: str) -> bool:
-    return True  # factice : on dit toujours « répond »
+    """Dit si la machine répond (factice : toujours oui)."""
+    return True
 
 
 def montages_disponibles(ip: str) -> list[dict]:
+    """Liste les points de montage d'une machine (factice : liste fixe)."""
     return [
         {"point": "/", "fs": "ext4", "device": "/dev/sda1"},
         {"point": "/home", "fs": "ext4", "device": "/dev/sdb1"},
@@ -26,6 +28,7 @@ def montages_disponibles(ip: str) -> list[dict]:
 
 
 def statistiques(ip: str, points: list[str]) -> list[dict]:
+    """Renvoie l'occupation de chaque point : total, utilisé, libre et pourcentages."""
     exemple = {
         "/": dict(total=20511272, utilises=8200000, libres=12311272),
         "/home": dict(total=10255636, utilises=1234567, libres=9021069),
@@ -34,8 +37,6 @@ def statistiques(ip: str, points: list[str]) -> list[dict]:
     res = []
     for p in points:
         d = exemple.get(p, dict(total=1000000, utilises=500000, libres=500000))
-        # % calculés par rapport au total (comme la vraie collecte de Rayane) :
-        # la somme peut faire < 100 % à cause des blocs réservés à root (ext4).
         pct_u = round(d["utilises"] / d["total"] * 100, 1)
         pct_l = round(d["libres"] / d["total"] * 100, 1)
         res.append({"point": p, **d, "pct_utilises": pct_u, "pct_libres": pct_l})

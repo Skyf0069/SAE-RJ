@@ -1,7 +1,6 @@
-"""Module « Statistiques disque » : affiche l'occupation récupérée sur les machines."""
+"""Page des statistiques disque des machines supervisées."""
 from flask import Blueprint, render_template
 from app.models import Serveur, MontageSuivi
-# Collecte factice pour l'instant ; remplacée par app.collecte (Rayane) quand les VM sont prêtes.
 from app.collecte_factice import statistiques, ServeurInjoignable
 
 bp = Blueprint("stats", __name__, url_prefix="/stats")
@@ -9,12 +8,13 @@ bp = Blueprint("stats", __name__, url_prefix="/stats")
 
 @bp.route("/")
 def index():
+    """Affiche l'occupation disque, une ligne par point de montage."""
     machines = Serveur.query.all()
     lignes = []
     for m in machines:
         points = [pt.point for pt in MontageSuivi.de_serveur(m.id)]
         try:
-            stats = statistiques(m.ip, points)   # peut lever ServeurInjoignable
+            stats = statistiques(m.ip, points)
             if not stats:
                 lignes.append({"machine": m.nom, "injoignable": True})
             for st in stats:
