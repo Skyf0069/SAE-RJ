@@ -4,6 +4,7 @@
 
 ## 08/12/2026
 
+- **[J]** **Fin de session** : rapport n°2 généré (PDF thème AMeTICE) dans `rapports/`, et **mail de questions** pour le prof préparé (`mail-questions-prof-2026-12-08.md`). Le prof a **validé notre avancement**, il veut les questions par mail.
 - **[J]** Garde-fou « dernier admin » **renforcé** : le nombre d'administrateurs ne peut jamais tomber à 0, aussi bien en **supprimant** qu'en **changeant le rôle** du dernier admin (message clair). Testé.
 - **[R]** ✅ **R1 terminé (architecture de test)** : `serveur2-sae302` préparé avec `preparer-serveur.sh` (1er essai réussi) : `/data1` ext4 + `/data2` **ext3**, `diskstat`, `filtre.sh`, clé verrouillée. Tests **depuis `serveur1` par le réseau** : `cat /etc/fstab` et `df -k /data1 /data2` passent ; `ls`, `df -k /; id` et la connexion sans commande sont refusés. Les 2 machines couvrent **ext4, ext3 et vfat**.
 - **[R]** Script téléchargé sur `serveur2` depuis le dépôt GitHub (public) avec `wget`, puis lu avant de le lancer en root.

@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Rapport de session · SAÉ 3.02 · LINRJ</title><style>:root{--navy:#1b2a59;--gold:#cbb359;--bg:#f4f6f8;--ink:#2b2d31;--muted:#5b616b;--card:#ffffff;--line:#e2e5ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+.bar{background:var(--navy);color:#fff;padding:14px 32px;display:flex;align-items:center;gap:14px}
+.bar .t{font-weight:700;font-size:1.05rem;letter-spacing:.2px}
+.bar .r{margin-left:auto;opacity:.85;font-size:.82rem}
+.wrap{max-width:900px;margin:0 auto;padding:30px 36px 60px}
+h1{font-size:1.9rem;margin:0;color:var(--navy)}
+.sub{color:var(--muted);margin:4px 0 0}
+.rule{height:4px;width:130px;background:var(--gold);border-radius:2px;margin:12px 0 26px}
+h2{color:var(--navy);font-size:1.15rem;border-bottom:2px solid var(--gold);padding-bottom:6px;margin:30px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:12px 0;box-shadow:0 2px 6px rgba(27,42,89,.05)}
+ul{margin:8px 0 8px 0;padding-left:20px} li{margin:4px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{font-family:ui-monospace,Consolas,monospace;background:#0f1830;color:#e6e9f2;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.82rem;margin:8px 0}
+.pb{color:#991b1b;font-weight:700}.sol{color:#166534;font-weight:700}
+.pied{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:14px;margin-top:34px}
+@page{margin:0}</style></head>
+<body>
+  <div class="bar"><span class="t">SAÉ 3.02 · LINRJ</span><span class="r">Rapport de session · 08/12/2026</span></div>
+  <div class="wrap">
+    <h1>Rapport de session n° 2</h1>
+    <p class="sub">08/12/2026 · Côté Jonathan (web + base de données)</p>
+    <div class="rule"></div>
+
+    <h2>Résumé</h2>
+    <div class="card"><ul>
+      <li>Nettoyage du code et rédaction d'un guide complet (<code>GUIDE-DU-CODE.md</code>) expliquant chaque fichier et chaque fonction.</li>
+      <li>Déploiement d'une <strong>VM application</strong> (Debian 12, MariaDB) et mise en service de l'application <strong>sur MariaDB</strong>, plus seulement en SQLite local.</li>
+      <li><strong>Authentification terminée</strong> (J2) : connexion, déconnexion, accès réservé aux comptes connectés.</li>
+      <li>Trois pages de gestion : <strong>Machines</strong> (J6), <strong>Points de montage</strong> (J7), <strong>Utilisateurs</strong> (J5) avec le <strong>garde-fou du dernier administrateur</strong>.</li>
+      <li>VM mise au propre (nom, compte unique) et préparation de la question réseau pour le professeur, qui a validé notre avancement.</li>
+    </ul></div>
+
+    <h2>Déroulé détaillé</h2>
+    <div class="card">
+      <p><strong>1. Mise au propre du code.</strong> J'ai retiré les commentaires de remplissage et les renvois internes, ajouté un commentaire court sur chaque fonction, et écrit un guide (<code>GUIDE-DU-CODE.md</code>) pour pouvoir expliquer le projet au professeur.</p>
+      <p><strong>2. Choix d'architecture.</strong> SQLite servait au développement local ; la cible reste MariaDB. J'ai décidé de monter une vraie VM application pour coller au sujet (une machine qui héberge le site et la base, et qui dialoguera avec les serveurs supervisés de Rayane).</p>
+      <p><strong>3. Montage de la VM.</strong> VM Debian 12 Minimal (image DOSI), mise à jour, nommage, installation de Python, Git et MariaDB, création de la base <code>linrj</code> et de son utilisateur.</p>
+      <p><strong>4. Déploiement du code.</strong> Transfert par SCP (archive propre, sans Git sur la VM), environnement Python dédié, dépendances installées, variables de connexion rendues permanentes dans un fichier <code>.env</code>. L'application a créé ses cinq tables dans MariaDB et la page est accessible dans le navigateur.</p>
+      <p><strong>5. Mise au propre de la VM.</strong> Renommage en <code>appli-linrj</code>, création du compte <code>adminlinrj</code> et suppression du compte par défaut <code>qamu</code>, comme pour un vrai déploiement.</p>
+      <p><strong>6. Développement.</strong> Fin de l'authentification (déconnexion et protection des pages), puis pages Machines, Points de montage et Utilisateurs. Chaque fonctionnalité a été testée de bout en bout.</p>
+      <p><strong>7. Sécurité des comptes.</strong> Garde-fou du dernier administrateur : le nombre d'administrateurs ne peut jamais tomber à zéro, ni par suppression ni par changement de rôle.</p>
+    </div>
+
+    <h2>Problèmes et solutions</h2>
+    <div class="card">
+      <p><span class="pb">Problème.</span> Le mot de passe MariaDB contenait des caractères spéciaux (<code>@</code>, <code>!</code>) qui cassaient l'adresse de connexion et le shell.<br>
+      <span class="sol">Solution.</span> Encodage URL des caractères (<code>@</code> devient <code>%40</code>, <code>!</code> devient <code>%21</code>), et surtout une commande <code>read -s</code> qui lit le mot de passe sans l'afficher et l'encode automatiquement.</p>
+      <p><span class="pb">Problème.</span> Le fichier <code>.env</code> créé en tant que root n'était pas lisible par <code>adminlinrj</code> (« Permission non accordée »).<br>
+      <span class="sol">Solution.</span> <code>sudo chown -R adminlinrj:adminlinrj ~/code</code> pour remettre tout le dossier au bon propriétaire.</p>
+      <p><span class="pb">Problème.</span> La suppression du compte <code>qamu</code> échouait : « l'utilisateur est actuellement utilisé par le processus 504 » (une session restée ouverte sur la console physique).<br>
+      <span class="sol">Solution.</span> <code>sudo loginctl terminate-user qamu</code> pour fermer la session, puis <code>sudo deluser qamu</code>.</p>
+      <p><span class="pb">Problème.</span> Flask n'était pas installé dans l'environnement de travail, et un paquet système (<code>blinker</code>) bloquait l'installation.<br>
+      <span class="sol">Solution.</span> Installation dans un environnement Python dédié avec l'option <code>--ignore-installed blinker</code>.</p>
+    </div>
+
+    <h2>Commandes clés expliquées</h2>
+    <div class="card">
+      <pre>sudo hostnamectl set-hostname appli-linrj</pre>
+      <p>Change le nom de la machine (hostname).</p>
+      <pre>scp linrj-code.tar.gz adminlinrj@192.168.122.134:~/</pre>
+      <p>Copie l'archive du code vers la VM par SSH (SCP).</p>
+      <pre>tar xzf linrj-code.tar.gz</pre>
+      <p>Décompresse l'archive sur la VM.</p>
+      <pre>export STATS_DB_URI="mysql+pymysql://linrj:...@localhost/linrj"</pre>
+      <p>Indique à l'application l'adresse de la base MariaDB (au lieu de SQLite).</p>
+      <pre>sudo deluser --remove-home qamu</pre>
+      <p>Supprime le compte par défaut et son dossier personnel.</p>
+    </div>
+
+    <h2>État et prochaines étapes</h2>
+    <div class="card">
+      <p><strong>Fait :</strong> modèles (J1), authentification complète (J2), pages Machines (J6), Points de montage (J7), Utilisateurs avec garde-fou (J5) ; application déployée sur une VM avec MariaDB.</p>
+      <p><strong>À suivre :</strong> contrôle des droits par page (J3) et menu grisé (J4), qui dépendent du sens exact des privilèges (question posée au professeur) ; choix de plusieurs serveurs sur la page Statistiques (J8) ; guide d'utilisation (J9) ; branchement de la vraie collecte de Rayane (J10) ; et la liaison réseau entre les deux VM (question au professeur).</p>
+    </div>
+
+    <p class="pied">SAÉ 3.02 Statistiques disque · LINRJ · rapport de session</p>
+  </div>
+</body></html>
