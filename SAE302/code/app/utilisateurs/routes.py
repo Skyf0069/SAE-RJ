@@ -6,6 +6,8 @@ from app.models.role import Role
 
 bp = Blueprint("utilisateurs", __name__, url_prefix="/utilisateurs")
 
+DERNIER_ADMIN = "Il doit rester au moins un administrateur : le nombre d'administrateurs ne peut pas être 0."
+
 
 @bp.route("/")
 def index():
@@ -43,9 +45,16 @@ def modifier(utilisateur_id):
         flash("Compte introuvable.", "erreur")
         return redirect(url_for("utilisateurs.index"))
     role_id = request.form.get("role_id", type=int)
+    nouveau_role = db.session.get(Role, role_id) if role_id else None
+    nouveau_est_admin = bool(nouveau_role and (nouveau_role.privileges & 4))
+    # Garde-fou : ne pas retirer le rôle d'administration au dernier admin.
+    if (u.est_admin() and nouveau_role is not None
+            and not nouveau_est_admin and Utilisateur.nb_admins() <= 1):
+        flash(DERNIER_ADMIN, "erreur")
+        return redirect(url_for("utilisateurs.index"))
     nouveau_mdp = request.form.get("mot_de_passe", "")
-    if role_id and db.session.get(Role, role_id):
-        u.role_id = role_id
+    if nouveau_role is not None:
+        u.role_id = nouveau_role.id
     if nouveau_mdp:
         u.definir_mot_de_passe(nouveau_mdp)
     db.session.commit()
@@ -60,7 +69,7 @@ def supprimer(utilisateur_id):
     if u is None:
         flash("Compte introuvable.", "erreur")
     elif u.est_admin() and Utilisateur.nb_admins() <= 1:
-        flash("Impossible de supprimer le dernier administrateur.", "erreur")
+        flash(DERNIER_ADMIN, "erreur")
     else:
         nom = u.nom
         db.session.delete(u)
