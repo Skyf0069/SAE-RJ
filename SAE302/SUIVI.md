@@ -4,6 +4,17 @@
 
 ## 08/12/2026
 
+- **[R]** ✅ **R1 terminé (architecture de test)** : `serveur2-sae302` préparé avec `preparer-serveur.sh` (1er essai réussi) : `/data1` ext4 + `/data2` **ext3**, `diskstat`, `filtre.sh`, clé verrouillée. Tests **depuis `serveur1` par le réseau** : `cat /etc/fstab` et `df -k /data1 /data2` passent ; `ls`, `df -k /; id` et la connexion sans commande sont refusés. Les 2 machines couvrent **ext4, ext3 et vfat**.
+- **[R]** Script téléchargé sur `serveur2` depuis le dépôt GitHub (public) avec `wget`, puis lu avant de le lancer en root.
+
+### ⚠ Problème (R, 08/12) · Les IP des VM changent d'un jour à l'autre
+- **Problème** : les VM reçoivent leur IP par DHCP (réseau QamU) ; après redémarrage, `serveur1` est passé de `.100` à `.101` et `serveur2` a pris `.100`. LINRJ enregistre les machines par IP : une IP qui change casse la collecte.
+- **Solution (provisoire)** : vérifier l'IP avec `ip -br a` à chaque séance. IP fixes à mettre en place **après la réponse du prof à Q28** (liaison des réseaux de Jonathan et Rayane), pour ne pas refaire le réseau deux fois.
+
+### ⚠ Problème (R, 08/12) · `wget` enregistre le script sous `preparer-serveur.sh.1`
+- **Problème** : un fichier du même nom existait déjà ; `wget` n'écrase pas et ajoute `.1`, donc `less` ouvrait l'ancienne version.
+- **Solution** : `mv -f preparer-serveur.sh.1 preparer-serveur.sh`.
+
 - **[J]** **J5 fait** · page **Utilisateurs** : liste, ajout (nom unique + mot de passe haché + rôle), modification (rôle et mot de passe), suppression avec **garde-fou du dernier administrateur**. Hypothèse : privilège 4 = administration (à confirmer avec le prof). Testé, garde-fou compris.
 - **[J]** **J7 fait** · page **Points de montage** : choix d'une machine, liste des points **suivis** (retrait) et **disponibles** (ajout), ajout/retrait silencieux et sans doublon. Testé.
 - **[J]** **J6 fait** · pages **Machines** : liste, **ajout** (vérif nom + IP, refus si IP invalide / nom ou IP en double), **modification de l'IP**, **suppression** (avec cascade des montages suivis). Messages de succès / erreur ajoutés dans le gabarit commun (flash). Tout testé.
