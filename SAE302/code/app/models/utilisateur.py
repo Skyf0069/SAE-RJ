@@ -26,6 +26,11 @@ class Utilisateur(db.Model):
         """Vrai si le mot de passe saisi correspond au haché enregistré."""
         return check_password_hash(self.mot_de_passe, en_clair)
 
+    def est_admin(self):
+        """Vrai si le rôle de ce compte a le privilège d'administration (bit 4)."""
+        from app.models.role import Role
+        return Role.a_privilege(self.role_id, 4)
+
     @staticmethod
     def par_nom(nom):
         """Renvoie l'utilisateur portant ce nom, ou None."""
@@ -38,5 +43,7 @@ class Utilisateur(db.Model):
 
     @staticmethod
     def nb_admins():
-        """Nombre d'administrateurs (provisoire : compte tous les comptes pour l'instant)."""
-        return Utilisateur.query.count()
+        """Nombre de comptes administrateurs (rôle avec le privilège 4)."""
+        from app.models.role import Role
+        return sum(1 for u in Utilisateur.query.all()
+                   if Role.a_privilege(u.role_id, 4))

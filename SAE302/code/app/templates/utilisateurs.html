@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titre %}Utilisateurs{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour">
+    <h2>Utilisateurs</h2>
+    <p>Les comptes qui peuvent se connecter à l'application.</p>
+  </div>
+
+  <div class="dp-carte" style="margin-bottom:22px">
+    <h3 style="margin:0 0 12px">Ajouter un compte</h3>
+    <form method="post" action="{{ url_for('utilisateurs.ajouter') }}" class="dp-form-ligne">
+      <input type="text" name="nom" placeholder="Identifiant" required>
+      <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
+      <select name="role_id" class="dp-select" required>
+        <option value="">Rôle…</option>
+        {% for r in roles %}<option value="{{ r.id }}">{{ r.nom }}</option>{% endfor %}
+      </select>
+      <button type="submit" class="dp-btn dp-btn-petit">Ajouter</button>
+    </form>
+  </div>
+
+  {% if utilisateurs %}
+  <div class="dp-carte" style="padding:0;overflow:hidden">
+    <table class="dp-table">
+      <thead><tr><th>Identifiant</th><th>Rôle</th><th>Modifier</th><th>Supprimer</th></tr></thead>
+      <tbody>
+        {% for u in utilisateurs %}
+        <tr>
+          <td>{{ u.nom }}</td>
+          <td>{% for r in roles %}{% if r.id == u.role_id %}{{ r.nom }}{% endif %}{% endfor %}</td>
+          <td>
+            <form method="post" action="{{ url_for('utilisateurs.modifier', utilisateur_id=u.id) }}" class="dp-form-ligne">
+              <select name="role_id" class="dp-select">
+                {% for r in roles %}<option value="{{ r.id }}" {{ 'selected' if r.id == u.role_id }}>{{ r.nom }}</option>{% endfor %}
+              </select>
+              <input type="password" name="mot_de_passe" placeholder="Nouveau mdp (option.)">
+              <button class="dp-btn dp-btn-petit">Modifier</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="{{ url_for('utilisateurs.supprimer', utilisateur_id=u.id) }}">
+              <button class="dp-btn dp-btn-petit dp-btn-danger">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="dp-carte"><p>Aucun compte.</p></div>
+  {% endif %}
+{% endblock %}
