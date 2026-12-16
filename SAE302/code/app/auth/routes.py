@@ -14,9 +14,9 @@ bp = Blueprint("auth", __name__, url_prefix="/connexion")
 def index():
     """Affiche le formulaire et ouvre la session si les identifiants sont bons."""
     if request.method == "POST":
-        nom = request.form.get("nom", "").strip()
+        identifiant = request.form.get("identifiant", "").strip()
         mot_de_passe = request.form.get("mot_de_passe", "")
-        utilisateur = Utilisateur.par_nom(nom)
+        utilisateur = Utilisateur.par_identifiant(identifiant)
         if utilisateur and utilisateur.verifie_mot_de_passe(mot_de_passe):
             session["utilisateur_id"] = utilisateur.id
             session["utilisateur_nom"] = utilisateur.nom

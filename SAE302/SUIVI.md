@@ -1,5 +1,10 @@
 # 📋 Suivi SAÉ 3.02 · LINRJ
 
+## 16/12/2026
+
+- **[J]** Relecture du site du prof : privilèges/rôles confirmés (1 consultation, 2 gestion, 4 admin ; rôles 1/2/3), SGBD libre, collecte SSH (subprocess/paramiko), bibliothèques suggérées (flask-login, bcrypt). Mail de questions révisé en conséquence.
+- **[J]** Code : ajout du champ **`identifiant`** (login, unique) **distinct du `nom`** (nom affiché), comme le demande le sujet. Connexion par identifiant, gestion des comptes avec les deux champs, garde-fou du dernier admin conservé. Tout testé.
+
 > Journal chronologique de nos actions, côté **Jonathan (J)** et **Rayane (R)**. On note **chaque action, même petite**, avec la date. Dès qu'il y a un **problème**, on l'écrit ici : le problème **et** la solution qui l'a réglé. Les entrées récentes en haut.
 
 ## 08/12/2026

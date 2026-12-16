@@ -9,7 +9,8 @@
   <div class="dp-carte" style="margin-bottom:22px">
     <h3 style="margin:0 0 12px">Ajouter un compte</h3>
     <form method="post" action="{{ url_for('utilisateurs.ajouter') }}" class="dp-form-ligne">
-      <input type="text" name="nom" placeholder="Identifiant" required>
+      <input type="text" name="identifiant" placeholder="Identifiant" required>
+      <input type="text" name="nom" placeholder="Nom" required>
       <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
       <select name="role_id" class="dp-select" required>
         <option value="">Rôle…</option>
@@ -22,14 +23,16 @@
   {% if utilisateurs %}
   <div class="dp-carte" style="padding:0;overflow:hidden">
     <table class="dp-table">
-      <thead><tr><th>Identifiant</th><th>Rôle</th><th>Modifier</th><th>Supprimer</th></tr></thead>
+      <thead><tr><th>Identifiant</th><th>Nom</th><th>Rôle</th><th>Modifier</th><th>Supprimer</th></tr></thead>
       <tbody>
         {% for u in utilisateurs %}
         <tr>
+          <td>{{ u.identifiant }}</td>
           <td>{{ u.nom }}</td>
           <td>{% for r in roles %}{% if r.id == u.role_id %}{{ r.nom }}{% endif %}{% endfor %}</td>
           <td>
             <form method="post" action="{{ url_for('utilisateurs.modifier', utilisateur_id=u.id) }}" class="dp-form-ligne">
+              <input type="text" name="nom" value="{{ u.nom }}" placeholder="Nom">
               <select name="role_id" class="dp-select">
                 {% for r in roles %}<option value="{{ r.id }}" {{ 'selected' if r.id == u.role_id }}>{{ r.nom }}</option>{% endfor %}
               </select>

@@ -9,7 +9,8 @@ class Utilisateur(db.Model):
     __tablename__ = "utilisateurs"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    nom: Mapped[str] = mapped_column(String(30), unique=True, nullable=False)
+    identifiant: Mapped[str] = mapped_column(String(30), unique=True, nullable=False)
+    nom: Mapped[str] = mapped_column(String(60), nullable=False)
     mot_de_passe: Mapped[str] = mapped_column(String(255), nullable=False)
     role_id: Mapped[int] = mapped_column(ForeignKey("roles.id"), nullable=False)
 
@@ -32,14 +33,14 @@ class Utilisateur(db.Model):
         return Role.a_privilege(self.role_id, 4)
 
     @staticmethod
-    def par_nom(nom):
-        """Renvoie l'utilisateur portant ce nom, ou None."""
-        return db.session.query(Utilisateur).filter_by(nom=nom).first()
+    def par_identifiant(identifiant):
+        """Renvoie l'utilisateur portant cet identifiant, ou None."""
+        return db.session.query(Utilisateur).filter_by(identifiant=identifiant).first()
 
     @staticmethod
-    def existe(nom):
-        """Vrai si un utilisateur de ce nom existe déjà."""
-        return db.session.query(Utilisateur).filter_by(nom=nom).first() is not None
+    def existe(identifiant):
+        """Vrai si un utilisateur avec cet identifiant existe déjà."""
+        return db.session.query(Utilisateur).filter_by(identifiant=identifiant).first() is not None
 
     @staticmethod
     def nb_admins():

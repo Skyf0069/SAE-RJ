@@ -18,28 +18,29 @@ def index():
 
 @bp.route("/ajouter", methods=["POST"])
 def ajouter():
-    """Crée un compte : nom unique, mot de passe haché, rôle."""
+    """Crée un compte : identifiant unique, nom, mot de passe haché, rôle."""
+    identifiant = request.form.get("identifiant", "").strip()
     nom = request.form.get("nom", "").strip()
     mot_de_passe = request.form.get("mot_de_passe", "")
     role_id = request.form.get("role_id", type=int)
-    if not nom or not mot_de_passe or not role_id:
-        flash("Nom, mot de passe et rôle sont obligatoires.", "erreur")
-    elif Utilisateur.existe(nom):
-        flash("Un compte porte déjà ce nom.", "erreur")
+    if not identifiant or not nom or not mot_de_passe or not role_id:
+        flash("Identifiant, nom, mot de passe et rôle sont obligatoires.", "erreur")
+    elif Utilisateur.existe(identifiant):
+        flash("Un compte utilise déjà cet identifiant.", "erreur")
     elif db.session.get(Role, role_id) is None:
         flash("Rôle inconnu.", "erreur")
     else:
-        u = Utilisateur(nom=nom, role_id=role_id)
+        u = Utilisateur(identifiant=identifiant, nom=nom, role_id=role_id)
         u.definir_mot_de_passe(mot_de_passe)
         db.session.add(u)
         db.session.commit()
-        flash("Compte « %s » créé." % nom, "succes")
+        flash("Compte « %s » créé." % identifiant, "succes")
     return redirect(url_for("utilisateurs.index"))
 
 
 @bp.route("/<int:utilisateur_id>/modifier", methods=["POST"])
 def modifier(utilisateur_id):
-    """Change le rôle d'un compte et, si un mot de passe est fourni, le remplace."""
+    """Change le nom et le rôle d'un compte, et son mot de passe si fourni."""
     u = db.session.get(Utilisateur, utilisateur_id)
     if u is None:
         flash("Compte introuvable.", "erreur")
@@ -52,13 +53,16 @@ def modifier(utilisateur_id):
             and not nouveau_est_admin and Utilisateur.nb_admins() <= 1):
         flash(DERNIER_ADMIN, "erreur")
         return redirect(url_for("utilisateurs.index"))
+    nom = request.form.get("nom", "").strip()
     nouveau_mdp = request.form.get("mot_de_passe", "")
     if nouveau_role is not None:
         u.role_id = nouveau_role.id
+    if nom:
+        u.nom = nom
     if nouveau_mdp:
         u.definir_mot_de_passe(nouveau_mdp)
     db.session.commit()
-    flash("Compte « %s » modifié." % u.nom, "succes")
+    flash("Compte « %s » modifié." % u.identifiant, "succes")
     return redirect(url_for("utilisateurs.index"))
 
 
@@ -71,8 +75,8 @@ def supprimer(utilisateur_id):
     elif u.est_admin() and Utilisateur.nb_admins() <= 1:
         flash(DERNIER_ADMIN, "erreur")
     else:
-        nom = u.nom
+        identifiant = u.identifiant
         db.session.delete(u)
         db.session.commit()
-        flash("Compte « %s » supprimé." % nom, "succes")
+        flash("Compte « %s » supprimé." % identifiant, "succes")
     return redirect(url_for("utilisateurs.index"))
