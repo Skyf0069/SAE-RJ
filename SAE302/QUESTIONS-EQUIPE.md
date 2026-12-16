@@ -71,3 +71,13 @@ En montant la 1re VM (`serveur1--sae302`), trois points sont apparus. Le contrat
 ## Note (Jonathan, 07/12/2026) · Rapports de session
 
 Nouveau : à chaque **« fin de session »**, on fait un **rapport détaillé en PDF** (en plus du SUIVI.md), au **thème AMeTICE** (bleu `#1b2a59`, doré `#cbb359`, fond `#f4f6f8`). Tout est expliqué dans `rapports/README.md`, avec le modèle. Pense à faire les tiens côté `R` (nom : `rapport-session-DATE_HEURE-R.pdf`). J'ai mis le premier (le mien) dans `rapports/`.
+
+## Note (Jonathan, 16/12/2026) · Réponses du prof (par mail)
+
+J'ai posé nos questions à M. Würbel, voici ce qui nous concerne tous les deux :
+
+- **Réseau (important pour toi)** : pour faire communiquer ma VM application et tes serveurs supervisés, il faut utiliser le réseau QamU **`réseau-qamu`** (prévu pour ça, dans une salle QamU). Doc : https://dud.univ-amu.fr/fr/qamu-creer-machines-dirnum-vm-perso-dont-vous-etes-administrateur#section-4.2 . Donc on attache **les deux VM à `réseau-qamu`** : pas besoin de Tailscale, de NAT/PAT ni de routage. À caler ensemble (adressage sur ce réseau commun).
+- **Collecte** : notre approche SSH (compte dédié + commande restreinte) est **validée**. **Pas de fréquence** de collecte : tout se fait **à la demande** (quand on consulte la page Statistiques). Donc pas besoin de collecte périodique ni d'historique en base.
+- **Déploiement (R6)** : forme installable **libre** (script, paquet, Docker, au choix). La procédure **n'a pas** à tout provisionner : on peut documenter une **liste de prérequis** sur les serveurs supervisés (R8/R6).
+- **Livrables** : code + scripts d'installation + **guide d'installation** (ton R8) + **guide d'utilisation** (mon J9). L'architecture de test est seulement à **montrer** (pas à livrer).
+

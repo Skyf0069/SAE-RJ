@@ -2,6 +2,10 @@
 
 ## 16/12/2026
 
+- **[J]** **Réponses du prof reçues** (mail). Rendu = code + scripts + guide d'install + guide d'utilisation ; forme installable libre ; architecture de test juste à montrer ; prérequis manuels acceptés ; collecte SSH validée, **à la demande** (pas de fréquence, pas d'historique). **Réseau : utiliser `réseau-qamu`** (réseau QamU prévu pour faire communiquer les VM) → plus besoin de Tailscale/NAT. Consigné dans `QUESTIONS.md` et note à Rayane dans `QUESTIONS-EQUIPE.md`. Reste ouvert : date exacte du rendu + soutenance (Q7).
+
+## 16/12/2026
+
 - **[J]** Relecture du site du prof : privilèges/rôles confirmés (1 consultation, 2 gestion, 4 admin ; rôles 1/2/3), SGBD libre, collecte SSH (subprocess/paramiko), bibliothèques suggérées (flask-login, bcrypt). Mail de questions révisé en conséquence.
 - **[J]** Code : ajout du champ **`identifiant`** (login, unique) **distinct du `nom`** (nom affiché), comme le demande le sujet. Connexion par identifiant, gestion des comptes avec les deux champs, garde-fou du dernier admin conservé. Tout testé.
 
