@@ -1,0 +1,40 @@
+# Relais de l'épreuve 1. Copier en config.toml (jamais dans un dépôt public), puis remplir.
+
+[serveur]
+port = 8001
+# Adresses qui ont le droit d'ouvrir la page du robot. Vide = tout le monde (pour les essais).
+# La tablette reçoit toujours la même adresse : voir la réservation DHCP du RPi n°1.
+ip_autorisees = []
+
+[robot]
+# "ble" (vrai robot) ou "simulateur" (sans robot, sur un PC)
+lien = "ble"
+# Adresse Bluetooth du robot, trouvée avec : python relais.py --chercher
+adresse = "AA:BB:CC:DD:EE:FF"
+# Programme du simulateur (voir README)
+simulateur = "../tests/simulateur"
+# Trajet, identique à CHEMIN dans robot/parcours.h
+chemin = "HHDDHHGGHHDDHHDH"
+
+[suivi]
+# Serveur Jarvis sur le même Raspberry Pi. Vide = pas de suivi.
+adresse = "http://127.0.0.1"
+cle = "A_CHANGER"
+
+# Les énigmes, dans l'ordre des codes de robot/codes.h.
+# Les réponses ne sont JAMAIS ici : seul le robot les connaît.
+[[enigmes]]
+titre = "Énigme 1"
+texte = "Texte de l'énigme 1."
+
+[[enigmes]]
+titre = "Énigme 2"
+texte = "Texte de l'énigme 2."
+
+[[enigmes]]
+titre = "Énigme 3"
+texte = "Texte de l'énigme 3."
+
+[[enigmes]]
+titre = "Énigme 4"
+texte = "Texte de l'énigme 4."

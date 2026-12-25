@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Sonde JRV-1 · Commandes</title>
+    <link rel="stylesheet" href="/fichiers/tablette.css">
+</head>
+<body>
+    <header>
+        <h1>SONDE JRV-1 <span>· approche du serveur sous-marin</span></h1>
+        <p id="liaison" class="liaison" role="status">Connexion…</p>
+    </header>
+    <main>
+        <section class="bloc plan" aria-label="Plan du trajet">
+            {% set l = xmax - xmin %}{% set h = ymax - ymin %}
+            <svg viewBox="{{ xmin - 1 }} {{ -ymax - 1 }} {{ l + 2 }} {{ h + 2 }}" role="img" aria-label="Trajet de la sonde, du départ en bas jusqu'au serveur en haut">
+                <polyline class="trajet" points="{% for x, y in points %}{{ x }},{{ -y }} {% endfor %}"/>
+                <polyline class="fait" id="fait" points=""/>
+                {% for x, y in points %}<circle class="etape" cx="{{ x }}" cy="{{ -y }}" r="0.09"/>{% endfor %}
+                <text class="lieu" x="{{ points[0][0] }}" y="{{ -points[0][1] + 0.62 }}">DÉPART</text>
+                <text class="lieu" x="{{ points[-1][0] }}" y="{{ -points[-1][1] - 0.45 }}">SERVEUR</text>
+                <circle class="sonde" id="sonde" cx="0" cy="0" r="0.27"/>
+            </svg>
+            <p>Position <strong>estimée</strong> : <span id="pas">0</span> pas sur {{ points|length - 1 }}</p>
+        </section>
+        <section class="bloc" aria-label="Commandes">
+            <p id="message" class="message" aria-live="polite">Connexion au relais…</p>
+            <div class="croix" id="croix">
+                <button type="button" data-direction="H" aria-label="Haut">▲</button>
+                <button type="button" data-direction="G" aria-label="Gauche">◀</button>
+                <button type="button" data-direction="D" aria-label="Droite">▶</button>
+                <button type="button" data-direction="B" aria-label="Bas">▼</button>
+            </div>
+            <form id="enigme" class="enigme" autocomplete="off" hidden>
+                <h2 id="enigme-titre"></h2>
+                <p id="enigme-texte"></p>
+                <label for="code">Code</label>
+                <div><input id="code" maxlength="11" autocapitalize="characters" spellcheck="false" required><button>Envoyer</button></div>
+            </form>
+        </section>
+    </main>
+    <script src="/fichiers/tablette.js" defer></script>
+</body>
+</html>

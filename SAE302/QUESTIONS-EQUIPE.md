@@ -107,3 +107,5 @@ J'ai aussi ajouté `installation/serveur-suivi/autoriser-collecte.sh` : comme to
 3. Un créneau pour l'essai commun sur les vraies VM, **avant le 08/01**.
 
 > R (Rayane, ...) :
+
+**À savoir (Jonathan, 25/12/2026)** : l'université limite l'accès à ses applications internes du 18/12 au 04/01. Je ne sais pas si QamU et AMeTICE sont touchés. Si oui, on ne peut tester sur les VM qu'à partir du 4 janvier. Pour l'Escape Game, 4 questions t'attendent dans [`EscapeGame-RPi/README.md`](../EscapeGame-RPi/README.md).

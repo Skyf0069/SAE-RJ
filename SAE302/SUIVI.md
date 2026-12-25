@@ -11,7 +11,8 @@
 - **[J]** **Installation** · `installer.sh` (base, clé SSH, premier admin, service systemd), `desinstaller.sh`, `autoriser-collecte.sh`. Version de travail aussi.
 - **[J]** **Tests** · 86 tests automatiques, tous bons. Puis essai réel sur une maquette Docker : Debian 12 vierge pour l'application, 2 machines préparées avec les scripts de Rayane. Installation en 20 s, relance sans perte, désinstallation propre.
 - **[J]** **J9** · Guide d'installation et guide d'utilisation (Markdown et PDF) dans `guides/`. `GUIDE-DU-CODE.md` refait.
-- **[J]** Sites des profs relus : **impossible cette nuit**, les serveurs de l'université répondent « 503 ». À refaire.
+- **[J]** Site de M. Würbel : **impossible à relire**. L'université limite l'accès à ses applications internes du 18/12 au 04/01 (menace de cybersécurité). À refaire le **4 janvier**. J'ai travaillé avec la copie du sujet déjà dans le dépôt.
+- **[J]** Dépôt `EscapeGame-RPi/epreuve1-robot/` : base de l'épreuve 1 de l'Escape Game pour Rayane (hors SAÉ 3.02, sans les vrais codes).
 
 ### ⚠ Problème (J, 25/12) · Le champ « identifiant » du sujet n'est pas ce que je croyais
 - **Problème** : le 16/12, j'ai ajouté un `identifiant` texte « comme le demande le sujet ». En relisant, l'identifiant du sujet est un **entier** : c'est notre colonne `id`.
