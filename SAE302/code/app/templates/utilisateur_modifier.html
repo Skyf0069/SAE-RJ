@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titre %}Modifier {{ u.identifiant }}{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour">
+    <h2>Modifier le compte {{ u.identifiant }}</h2>
+    <p>Laissez le mot de passe vide pour ne pas le changer.</p>
+  </div>
+  <div class="dp-carte">
+    <form method="post" class="dp-form dp-form-etroit">
+      <input type="hidden" name="jeton" value="{{ jeton_formulaire() }}">
+      <label for="nom">Nom</label>
+      <input type="text" id="nom" name="nom" maxlength="60" value="{{ u.nom }}" required>
+      <label for="role_id">Rôle</label>
+      <select id="role_id" name="role_id" class="dp-select" required>
+        {% for r in roles %}<option value="{{ r.id }}"{% if r.id == u.role_id %} selected{% endif %}>{{ r.nom }}</option>{% endfor %}
+      </select>
+      <label for="mot_de_passe">Nouveau mot de passe (facultatif)</label>
+      <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="8" autocomplete="new-password">
+      <button type="submit" class="dp-btn">Valider</button>
+      <a class="dp-btn dp-btn-second" href="{{ url_for('utilisateurs.index') }}">Annuler</a>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour"><h2>{{ titre }}</h2></div>
+  <div class="dp-carte">
+    <p>{{ question }}</p>
+    <p>Cette action est définitive.</p>
+    <form method="post" class="dp-form-ligne">
+      <input type="hidden" name="jeton" value="{{ jeton_formulaire() }}">
+      <button type="submit" class="dp-btn dp-btn-petit dp-btn-danger">Oui, supprimer</button>
+      <a class="dp-btn dp-btn-petit dp-btn-second" href="{{ retour }}">Annuler</a>
+    </form>
+  </div>
+{% endblock %}

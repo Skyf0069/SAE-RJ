@@ -8,8 +8,9 @@
   <div class="dp-carte dp-connexion">
     {% if erreur %}<div class="dp-erreur" role="alert">{{ erreur }}</div>{% endif %}
     <form method="post" class="dp-form">
+      <input type="hidden" name="jeton" value="{{ jeton_formulaire() }}">
       <label for="identifiant">Identifiant</label>
-      <input type="text" id="identifiant" name="identifiant" autocomplete="username" required autofocus>
+      <input type="text" id="identifiant" name="identifiant" autocomplete="username" maxlength="30" required autofocus>
       <label for="mot_de_passe">Mot de passe</label>
       <input type="password" id="mot_de_passe" name="mot_de_passe" autocomplete="current-password" required>
       <button type="submit" class="dp-btn">Se connecter</button>

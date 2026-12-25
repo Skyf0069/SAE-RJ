@@ -1,14 +1,13 @@
 {% extends "base.html" %}
-{% set actif = 'accueil' %}
 {% block titre %}Accueil{% endblock %}
 {% block contenu %}
   <div class="dp-bonjour">
-    <h2>Tableau de bord</h2>
-    <p>Vue d'ensemble de la supervision des serveurs.</p>
+    <h2>Bienvenue {{ g.utilisateur.nom }}</h2>
+    <p>LINRJ montre l'occupation des disques de tous les serveurs au même endroit. Votre rôle : <strong>{{ role.nom }}</strong>.</p>
   </div>
   <div class="dp-chiffres">
-    <div class="dp-chiffre"><div class="v">{{ chiffres.serveurs }}</div><div class="l">Serveurs suivis</div></div>
-    <div class="dp-chiffre"><div class="v">{{ chiffres.montages }}</div><div class="l">Points de montage</div></div>
-    <div class="dp-chiffre"><div class="v">{{ chiffres.utilisateurs }}</div><div class="l">Utilisateurs</div></div>
+    <div class="dp-chiffre"><div class="v">{{ nb_machines }}</div><div class="l">Machines suivies</div></div>
+    <div class="dp-chiffre"><div class="v">{{ nb_points }}</div><div class="l">Points de montage suivis</div></div>
   </div>
+  {% if a_droit(CONSULTATION) %}<a class="dp-btn" href="{{ url_for('stats.index') }}">Voir les statistiques</a>{% endif %}
 {% endblock %}

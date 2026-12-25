@@ -17,44 +17,56 @@ Le code est découpé par **domaine** : un dossier par partie du site (accueil, 
 ```
 code/
 ├── run.py            lance l'appli
-├── config.py         réglages (base de données, clé de session)
-├── requirements.txt  liste des bibliothèques à installer
+├── config.py         réglages, lus dans le fichier .env
+├── .env.exemple      modèle du fichier .env (le vrai n'est jamais dans le dépôt)
+├── requirements.txt  bibliothèques à installer
+├── tests/            86 tests automatiques (pytest)
 └── app/
-    ├── __init__.py       crée l'appli et branche tout
-    ├── models/           la base de données (les tables)
-    ├── accueil/ auth/ serveurs/ montages/ stats/ utilisateurs/   les pages
-    ├── collecte_factice.py   fausses données en attendant les vraies VM
-    ├── templates/        les pages HTML
-    └── static/           le style (CSS), le logo, le petit script du menu
+    ├── __init__.py          crée l'appli et branche tout
+    ├── installation.py      tables, privilèges, rôles, commande creer-admin
+    ├── choix_collecte.py    choisit la vraie ou la fausse collecte
+    ├── collecte_ssh.py      vraie collecte (SSH)
+    ├── collecte_factice.py  fausses données, pour développer sans machines
+    ├── models/              la base de données (les tables)
+    ├── auth/                connexion (routes.py), droits (droits.py), blocage (blocage.py)
+    ├── accueil/ serveurs/ montages/ stats/ utilisateurs/   les pages
+    ├── templates/           les pages HTML
+    └── static/              le style (CSS), le logo, le petit script du menu
 ```
+
+**Le trajet d'une demande, du début à la fin** (à savoir raconter) : j'ouvre `/stats/resultat?serveur=1`.
+1. `charger_utilisateur()` lit le cookie de session et relit mon compte en base.
+2. `exiger_connexion()` : pas de session, donc direction la page de connexion ; sinon on continue.
+3. `@privilege_requis(CONSULTATION)` : mon rôle contient-il le privilège 1 ? Sinon, page 403.
+4. `resultat()` lit en base les machines cochées et leurs points suivis.
+5. `interroger()` appelle `statistiques()`, qui lance `ssh diskstat@IP "df -k /data1"`.
+6. Sur la machine, `filtre.sh` vérifie la commande, puis lance `df`.
+7. `lire_df()` transforme le texte en nombres, et `stats.html` en fait un tableau.
 
 ---
 
 ## Fichiers de base
 
 ### `run.py`
-Le point de départ. Il appelle `create_app()` pour fabriquer l'appli, puis la lance.
-On démarre avec `python run.py`. Le `debug=True` affiche les erreurs en clair pendant le développement.
+Le point de départ. Il appelle `create_app()`. En développement : `python run.py` (avec `STATS_DEBUG=1`, les erreurs s'affichent en clair). En production, c'est **gunicorn** qui le charge (`run:app`), car le petit serveur de Flask n'est pas fait pour ça.
 
 ### `config.py`
-Les réglages de l'appli, dans une classe `Config` :
-- `SQLALCHEMY_DATABASE_URI` : **l'adresse de la base**. En production ce sera **MariaDB** (lue dans la variable d'environnement `STATS_DB_URI`) ; si cette variable n'existe pas, on tombe sur **SQLite** (un simple fichier local `stats_disque.db`), pratique pour développer. Le code Python est le même dans les deux cas.
-- `SECRET_KEY` : la clé qui **signe les sessions** (le cookie de connexion). En production elle vient d'une variable d'environnement, jamais écrite en dur.
+Les réglages, dans une classe `Config`. Chaque réglage est lu dans une variable d'environnement ; `load_dotenv()` les prend dans le fichier `.env`. Comme ça, **aucun mot de passe n'est écrit dans le code**.
+- `SQLALCHEMY_DATABASE_URI` : l'adresse de la base. **MariaDB** en production, **SQLite** (un simple fichier) si rien n'est réglé.
+- `SECRET_KEY` : la clé qui **signe les sessions**. Sans elle, n'importe qui pourrait fabriquer un cookie « je suis admin ».
+- `PERMANENT_SESSION_LIFETIME` : déconnexion après 30 minutes sans activité.
+- `COLLECTE`, `SSH_...` : quelle collecte utiliser, avec quel compte et quelle clé.
 
 ### `app/__init__.py` · fonction `create_app()`
-C'est le cœur du montage. Elle :
-1. crée l'objet `Flask`,
-2. charge la config,
-3. branche la base (`db.init_app`),
-4. importe les **modèles** (pour que SQLAlchemy connaisse les tables),
-5. branche tous les **blueprints** (toutes les pages),
-6. crée les tables si elles n'existent pas (`db.create_all()`),
-7. renvoie l'appli prête.
+Le montage : crée l'objet `Flask`, charge la config, branche la base, les **blueprints** (les pages), les contrôles d'accès (`droits.brancher`), prépare la base (`initialiser_base`), puis renvoie l'appli. Elle contient aussi :
+- `milliers()` : écrit 20511272 sous la forme 20 511 272.
+- `page_erreur()` : une page claire pour les erreurs 400, 403, 404 et 500.
+- `entetes_securite()` : interdit d'afficher l'appli dans une autre page et de charger des scripts venus d'ailleurs.
 
-`db = SQLAlchemy()` est défini ici, tout en haut : c'est **l'objet base de données** que tous les modèles utilisent.
-
-### `requirements.txt`
-La liste des bibliothèques nécessaires : **Flask**, **Flask-SQLAlchemy**, **Werkzeug** (installées avec `pip install -r requirements.txt`).
+### `app/installation.py`
+- `initialiser_base()` : crée **ce qui manque** (tables, 3 privilèges, 3 rôles du sujet). Elle peut être relancée : elle n'efface rien.
+- `creer-admin` : commande `flask --app run creer-admin`. Elle demande un mot de passe et crée un administrateur. C'est le seul moyen d'avoir le tout premier compte.
+- `etat` : commande qui résume la base (nombre de machines, de comptes…).
 
 ---
 
@@ -76,22 +88,34 @@ Colonnes : `id`, `nom`, `privileges` (un entier, ex. 7 = 1+2+4).
 - `a_privilege(role_id, n)` : dit si un rôle possède le privilège `n`. On compare **bit à bit** avec `&` (ET logique). Exemple : un rôle à 7 (= 1+2+4) possède le privilège 2, car `7 & 2` vaut 2 (vrai).
 
 ### `models/utilisateur.py` · table `utilisateurs`
-Les comptes qui se connectent. Colonnes : `id`, `nom` (unique), `mot_de_passe` (**haché**, jamais en clair), `role_id` (**clé étrangère** vers `roles.id`).
-- `liste()` : tous les utilisateurs.
-- `definir_mot_de_passe(en_clair)` : transforme le mot de passe en **empreinte hachée** (via Werkzeug) et la range. On ne stocke jamais le mot de passe en clair.
-- `verifie_mot_de_passe(en_clair)` : compare un mot de passe saisi avec l'empreinte stockée, renvoie vrai/faux.
-- `par_nom(nom)` : cherche l'utilisateur de ce nom (ou `None`).
-- `existe(nom)` : vrai si le nom est déjà pris.
-- `nb_admins()` : nombre d'administrateurs (provisoire pour l'instant : il compte tous les comptes ; la vraie règle de privilège viendra avec la gestion des utilisateurs). Sert au garde-fou « on ne peut pas supprimer le dernier admin ».
+Les comptes. Colonnes : `id`, `identifiant` (pour se connecter, unique), `nom` (affiché), `mot_de_passe` (**haché**), `role_id` (**clé étrangère** vers `roles.id`).
+- `liste()`, `par_identifiant()`, `existe()` : recherches.
+- `ajoute(...)`, `supprime()` : écritures.
+- `probleme_mot_de_passe()` : renvoie la raison du refus (moins de 8 caractères), ou `None`.
+- `definir_mot_de_passe()` / `verifie_mot_de_passe()` : hachage avec Werkzeug (scrypt). On compare des empreintes, on ne garde jamais le mot de passe.
+- `est_admin()` : le rôle contient-il le privilège 4 ?
+- `nb_admins()`, `est_dernier_admin()` : servent au garde-fou « jamais 0 administrateur ».
 
 ### `models/serveur.py` · table `serveurs`
-Une machine supervisée. Colonnes : `id`, `nom` (unique), `ip` (unique).
-- `liste()` : tous les serveurs.
-- `existe(nom)` : vrai si ce nom existe déjà.
+Une machine suivie. Colonnes : `id`, `nom` (unique), `ip` (unique).
+- `liste()`, `existe(nom)`, `par_ip(ip)` : recherches.
+- `ajoute()`, `change_ip()`, `supprime()` : écritures. `supprime()` retire aussi les points suivis.
 
 ### `models/montage.py` · table `montages_suivis`
-Un point de montage qu'on surveille sur une machine. Colonnes : `id`, `serveur_id` (**clé étrangère** vers `serveurs.id`, en **CASCADE** : si on supprime un serveur, ses montages partent avec), `point` (ex. `/home`).
-- `de_serveur(serveur_id)` : renvoie les points de montage suivis d'un serveur donné.
+Un point de montage suivi. Colonnes : `id`, `serveur_id` (**clé étrangère**, en **CASCADE**), `point`. Le couple (`serveur_id`, `point`) est **unique** : la base refuse elle-même un doublon.
+- `de_serveur()`, `ajoute()`, `retire()`.
+
+```mermaid
+erDiagram
+    ROLES ||--o{ UTILISATEURS : "role_id"
+    SERVEURS ||--o{ MONTAGES_SUIVIS : "serveur_id (CASCADE)"
+    PRIVILEGES }o..o{ ROLES : "somme de bits"
+    PRIVILEGES { int id PK "1, 2 ou 4" string nom }
+    ROLES { int id PK string nom int privileges "1, 3 ou 7" }
+    UTILISATEURS { int id PK string identifiant UK string nom string mot_de_passe "haché" int role_id FK }
+    SERVEURS { int id PK string nom UK string ip UK }
+    MONTAGES_SUIVIS { int id PK int serveur_id FK string point }
+```
 
 **Les relations entre tables** (ce que montre le schéma de la fiche récap) :
 - un **utilisateur** a un **rôle** (`utilisateurs.role_id` → `roles.id`) : un rôle pour plusieurs utilisateurs (1 vers ∞).
@@ -104,39 +128,56 @@ Un point de montage qu'on surveille sur une machine. Colonnes : `id`, `serveur_i
 
 Chaque dossier contient `routes.py` (les fonctions qui répondent aux adresses) et `__init__.py` (qui expose la liste `blueprints` pour que `create_app` la branche).
 
-### `accueil/routes.py` · adresse `/`
-- `index()` : compte les serveurs, les montages et les utilisateurs, puis affiche le **tableau de bord** (`accueil.html`) avec ces trois chiffres.
+### `auth/droits.py` · le contrôle des accès (à bien connaître)
+- `CONSULTATION = 1`, `GESTION = 2`, `ADMINISTRATION = 4` : les privilèges du sujet.
+- `a_droit(privilege)` : test bit à bit. Un gestionnaire a 3 : `3 & 2` vaut 2 (oui), `3 & 4` vaut 0 (non).
+- `@privilege_requis(privilege)` : **décorateur** posé au-dessus de chaque route. Il s'exécute avant la page et renvoie 403 si le droit manque. Griser le menu ne suffit pas : on peut taper l'adresse à la main.
+- `charger_utilisateur()` : relit le compte **en base à chaque page**. Un droit retiré l'est donc tout de suite.
+- `exiger_connexion()` : sans session, tout renvoie vers la connexion.
+- `jeton_formulaire()` et `verifier_jeton()` : protection **CSRF**. Chaque formulaire contient un jeton secret ; un autre site ne le connaît pas et ne peut donc pas envoyer de formulaire à ma place.
 
-### `auth/routes.py` · adresse `/connexion/`
-La **page de connexion** (Log In seulement, pas d'inscription : les comptes sont créés par un admin dans l'appli).
-- `index()` : 
-  - en **GET** (on arrive sur la page) : affiche le formulaire.
-  - en **POST** (on a cliqué « Se connecter ») : récupère l'identifiant et le mot de passe, cherche l'utilisateur avec `par_nom`, vérifie le mot de passe avec `verifie_mot_de_passe`. Si c'est bon, enregistre l'identité dans la **session** et renvoie vers l'accueil. Sinon, réaffiche la page avec un message d'erreur (code **401**, « non autorisé »).
+### `auth/blocage.py`
+Compte les échecs de connexion. Après 5 échecs en 5 minutes, l'identifiant est bloqué depuis cette adresse. Gardé en mémoire : c'est pour ça que gunicorn n'a qu'un seul processus.
 
-### `serveurs/routes.py`, `montages/routes.py`, `utilisateurs/routes.py`
-Pages encore à construire : chaque `index()` affiche pour l'instant une page d'attente (`placeholder.html`). Ce sont mes prochaines tâches (gestion des machines, des montages, des comptes).
+### `auth/routes.py` · `/connexion/`
+- `index()` : en **GET**, le formulaire ; en **POST**, vérification puis ouverture de la session. Le message est le même pour un mauvais identifiant ou un mauvais mot de passe : on ne dit pas quels comptes existent.
+- `deconnexion()` : vide la session.
 
-### `stats/routes.py` · adresse `/stats/`
-La **page des statistiques disque**.
-- `index()` : pour chaque machine, récupère la liste de ses points de montage suivis, puis demande les statistiques (`statistiques(...)`). Chaque résultat devient une **ligne** du tableau. Si une machine ne répond pas, l'exception `ServeurInjoignable` est attrapée et la machine s'affiche en « Injoignable » **sur sa propre ligne** (les autres machines s'affichent quand même). Enfin, envoie tout au gabarit `stats.html`.
+### `accueil/routes.py` · `/`
+Message de bienvenue, rôle, nombre de machines et de points suivis.
 
-### `app/collecte_factice.py`
-En attendant les vraies machines virtuelles de Rayane, ce fichier **imite** la vraie collecte, avec les mêmes noms de fonctions, mais renvoie des **données inventées**. Quand les VM seront prêtes, on remplacera cet import par la vraie collecte (c'est ma tâche J10).
-- `ServeurInjoignable` : l'erreur levée quand un serveur ne répond pas.
-- `ip_valide(texte)` : vrai si le texte est une adresse IPv4 correcte.
-- `ping(ip)` : dit si la machine répond (ici : toujours oui).
-- `montages_disponibles(ip)` : la liste des points de montage d'une machine (ici : une liste fixe).
-- `statistiques(ip, points)` : pour chaque point, renvoie le total, l'utilisé, le libre et les pourcentages. Les pourcentages sont calculés **par rapport au total** ; leur somme peut faire un peu moins de 100 % à cause des blocs réservés à root sur ext4 (point calé avec Rayane).
+### `serveurs/routes.py` · `/serveurs/` (privilège 2)
+- `lire_ip()` : vérifie l'IP et retire les zéros en trop (`205.110.05.117` devient `205.110.5.117`). Sinon, `010` peut être lu en octal, donc comme 8.
+- `ajouter()` : contrôle nom, IP et doublons, puis enregistre. `verifier_reponse()` avertit si la machine ne répond pas, **sans bloquer** (le sujet ne le demande pas).
+- `modifier()` : seule l'IP change. `supprimer()` : GET demande confirmation, POST supprime.
+
+### `montages/routes.py` · `/montages/` (privilège 2)
+- `index()` : choix de la machine. `machine()` : les deux listes de la maquette.
+- `ajouter()` et `supprimer()` : **silencieux**, comme le demande le sujet. `ajouter()` vérifie que le point existe vraiment sur la machine.
+
+### `stats/routes.py` · `/stats/` (privilège 1)
+- `index()` : cases à cocher. `resultat()` : le tableau.
+- `interroger()` : demande une machine et note ce qui n'a pas marché (injoignable, partition non montée). Les machines sont interrogées **en même temps** (`ThreadPoolExecutor`) : une machine éteinte ne fait pas attendre les autres.
+
+### `utilisateurs/routes.py` · `/utilisateurs/` (privilège 4)
+Liste, ajout, modification, suppression. Trois garde-fous : jamais 0 administrateur, pas de suppression de son propre compte, pas de retrait de ses propres droits.
+
+### `choix_collecte.py`, `collecte_ssh.py`, `collecte_factice.py`
+Les deux collectes ont **les mêmes fonctions** (le contrat). `collecte()` renvoie celle choisie par `STATS_COLLECTE` : les pages ne savent pas laquelle tourne.
+
+Dans `collecte_ssh.py` :
+- `_ssh(ip, commande)` : lance la commande `ssh` du système. La commande est donnée **sous forme de liste**, sans passer par un shell : pas d'injection possible.
+- `lire_fstab(texte)` : garde les partitions ext2, ext3, ext4 et vfat.
+- `lire_df(texte, points)` : lit les blocs. Si une partition n'est pas montée, `df` répond pour le dossier parent : on le voit car la dernière colonne ne correspond pas, et on ignore la ligne.
+- `ServeurInjoignable` : l'erreur levée quand la machine ne répond pas.
 
 ---
 
 ## Le visuel · `app/templates/` et `app/static/`
 
 - `templates/base.html` : le **gabarit commun** (en-tête LINRJ, menu, pied de page). Toutes les autres pages « héritent » de lui et ne remplissent que leur contenu.
-- `templates/accueil.html` : les trois gros chiffres du tableau de bord.
-- `templates/connexion.html` : le formulaire de connexion.
-- `templates/stats.html` : le tableau des statistiques (une ligne par montage, ligne rouge si la machine est injoignable).
-- `templates/placeholder.html` : la page d'attente des parties pas encore faites.
+- Une page par vue : `connexion`, `accueil`, `serveurs`, `serveur_modifier`, `montages_choix`, `montages`, `stats_choix`, `stats`, `utilisateurs`, `utilisateur_modifier`.
+- `confirmer.html` : la question avant une suppression. `erreur.html` : les pages d'erreur.
 - `static/css/despro.css` : le style du tableau de bord (thème Skynium DESPRO), par-dessus le style commun `skynium/style.css`.
 - `static/js/menu.js` : le petit script qui ouvre/ferme le menu sur téléphone.
 
@@ -149,4 +190,8 @@ En attendant les vraies machines virtuelles de Rayane, ce fichier **imite** la v
 - **« Où sont les mots de passe ? »** Hachés en base (Werkzeug, algorithme scrypt). On ne stocke jamais le mot de passe en clair ; à la connexion on compare les empreintes.
 - **« Comment marchent les droits (privilèges) ? »** Chaque privilège est une puissance de 2 (1, 2, 4). Un rôle est la **somme** des siens, et on teste avec un ET bit à bit (`&`).
 - **« SQLite ou MariaDB ? »** La cible est MariaDB (choix d'équipe, vu aussi en R310). Je développe le web en SQLite car le code SQLAlchemy est identique : seule l'adresse de la base change dans `config.py`.
-- **« Et les vraies données des serveurs ? »** Pour l'instant une collecte factice me permet d'avancer le web. Rayane prépare la vraie collecte par SSH ; je la brancherai à la place sans changer le reste.
+- **« Comment récupérez-vous les données ? »** Par SSH, avec une clé et un compte dédié (`diskstat`). Dans `authorized_keys`, une **commande forcée** (`filtre.sh`) n'accepte que `cat /etc/fstab` et `df -k`, comme au TP5 de R202. Même volée, la clé ne sert à rien d'autre.
+- **« Pourquoi pas Paramiko ? »** La commande `ssh` est déjà sur toutes les machines, et on l'a vue en cours. Une bibliothèque de moins à installer.
+- **« Pourquoi utilisés + libres ne fait pas 100 % ? »** ext4 réserve environ 5 % des blocs à root. `df` les retire de la colonne « libres ».
+- **« Et si une machine est éteinte ? »** Elle s'affiche « Injoignable » sur sa ligne après 5 secondes, les autres s'affichent normalement.
+- **« Comment avez-vous testé ? »** 86 tests automatiques, et une installation complète sur une Debian 12 vierge avec deux machines suivies.

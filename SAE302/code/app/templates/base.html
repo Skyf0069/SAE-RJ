@@ -15,15 +15,15 @@
     </div>
     <nav role="navigation" aria-label="Navigation principale">
       <ul id="main-nav">
-        <li><a href="{{ url_for('accueil.index') }}" class="{{ 'nav-actif' if request.blueprint=='accueil' }}">Accueil</a></li>
-        <li><a href="{{ url_for('serveurs.index') }}" class="{{ 'nav-actif' if request.blueprint=='serveurs' }}">Machines</a></li>
-        <li><a href="{{ url_for('montages.index') }}" class="{{ 'nav-actif' if request.blueprint=='montages' }}">Montages</a></li>
-        <li><a href="{{ url_for('stats.index') }}" class="{{ 'nav-actif' if request.blueprint=='stats' }}">Statistiques</a></li>
-        <li><a href="{{ url_for('utilisateurs.index') }}" class="{{ 'nav-actif' if request.blueprint=='utilisateurs' }}">Utilisateurs</a></li>
-        {% if session.get('utilisateur_id') %}
-        <li><a href="{{ url_for('auth.deconnexion') }}">Déconnexion ({{ session.get('utilisateur_nom') }})</a></li>
-        {% else %}
-        <li><a href="{{ url_for('auth.index') }}" class="{{ 'nav-actif' if request.blueprint=='auth' }}">Connexion</a></li>
+        {% macro entree(texte, page, blueprint, permis) %}
+        <li>{% if permis %}<a href="{{ url_for(page) }}"{% if request.blueprint == blueprint %} class="nav-actif" aria-current="page"{% endif %}>{{ texte }}</a>{% else %}<span class="nav-inactif" aria-disabled="true" title="Votre rôle ne permet pas d'ouvrir cette page">{{ texte }}</span>{% endif %}</li>
+        {% endmacro %}
+        {{ entree("Statistiques", "stats.index", "stats", a_droit(CONSULTATION)) }}
+        {{ entree("Machines", "serveurs.index", "serveurs", a_droit(GESTION)) }}
+        {{ entree("Montages", "montages.index", "montages", a_droit(GESTION)) }}
+        {{ entree("Utilisateurs", "utilisateurs.index", "utilisateurs", a_droit(ADMINISTRATION)) }}
+        {% if g.utilisateur %}
+        <li><a href="{{ url_for('auth.deconnexion') }}">Déconnexion ({{ g.utilisateur.nom }})</a></li>
         {% endif %}
       </ul>
       <button id="mobile-menu-icon" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
@@ -35,7 +35,7 @@
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
           {% for cat, msg in messages %}
-            <div class="dp-flash dp-flash-{{ cat }}" role="status">{{ msg }}</div>
+            <div class="dp-flash dp-flash-{{ cat }}" role="{{ 'alert' if cat == 'erreur' else 'status' }}">{{ msg }}</div>
           {% endfor %}
         {% endif %}
       {% endwith %}

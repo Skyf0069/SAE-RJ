@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titre %}Statistiques disque{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour">
+    <h2>Statistiques disque</h2>
+    <p>Choisissez une ou plusieurs machines.</p>
+  </div>
+  {% if erreur %}<div class="dp-erreur" role="alert">{{ erreur }}</div>{% endif %}
+  <div class="dp-carte">
+    {% if serveurs %}
+    <form method="get" action="{{ url_for('stats.resultat') }}">
+      <fieldset class="dp-choix">
+        <legend>Machines suivies</legend>
+        {% for s in serveurs %}
+        <label><input type="checkbox" name="serveur" value="{{ s.id }}"> {{ s.nom }} <span class="dp-fs">{{ s.ip }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <button type="submit" class="dp-btn">Afficher les statistiques</button>
+    </form>
+    {% else %}
+    <p>Aucune machine n'est encore suivie.</p>
+    {% endif %}
+  </div>
+{% endblock %}

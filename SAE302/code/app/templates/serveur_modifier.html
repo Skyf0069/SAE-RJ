@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}Modifier {{ serveur.nom }}{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour">
+    <h2>Modifier une machine</h2>
+    <p>Seule l'adresse IP peut être changée.</p>
+  </div>
+  <div class="dp-carte">
+    <form method="post" class="dp-form-ligne">
+      <input type="hidden" name="jeton" value="{{ jeton_formulaire() }}">
+      <label for="nom">Nom d'hôte</label>
+      <input type="text" id="nom" value="{{ serveur.nom }}" disabled>
+      <label for="ip">Adresse IP</label>
+      <input type="text" id="ip" name="ip" maxlength="15" value="{{ serveur.ip }}" required autofocus>
+      <button type="submit" class="dp-btn dp-btn-petit">Valider</button>
+      <a class="dp-btn dp-btn-petit dp-btn-second" href="{{ url_for('serveurs.index') }}">Annuler</a>
+    </form>
+  </div>
+{% endblock %}

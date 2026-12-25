@@ -1,16 +1,17 @@
-"""Page d'accueil : tableau de bord avec les compteurs."""
-from flask import Blueprint, render_template
-from app.models import Serveur, MontageSuivi, Utilisateur
+"""Page d'accueil : message de bienvenue."""
+from flask import Blueprint, g, render_template
+
+from app import db
+from app.models import MontageSuivi, Role, Serveur
 
 bp = Blueprint("accueil", __name__)
 
 
 @bp.route("/")
 def index():
-    """Affiche le tableau de bord (nombre de serveurs, montages, utilisateurs)."""
-    chiffres = {
-        "serveurs": Serveur.query.count(),
-        "montages": MontageSuivi.query.count(),
-        "utilisateurs": Utilisateur.query.count(),
-    }
-    return render_template("accueil.html", chiffres=chiffres)
+    """Souhaite la bienvenue et rappelle le rôle de la personne connectée."""
+    return render_template(
+        "accueil.html",
+        role=db.session.get(Role, g.utilisateur.role_id),
+        nb_machines=Serveur.query.count(),
+        nb_points=MontageSuivi.query.count())

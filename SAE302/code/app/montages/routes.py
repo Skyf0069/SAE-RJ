@@ -1,52 +1,74 @@
-"""Pages des points de montage : choix d'une machine, suivi et retrait des points."""
-from flask import (Blueprint, render_template, request, redirect, url_for)
+"""Pages des points de montage : choix d'une machine, puis ses deux listes.
+
+Comme demandé par le sujet, les erreurs sont silencieuses : sans sélection, ou si
+le point est déjà suivi, il ne se passe rien.
+"""
+from flask import Blueprint, abort, redirect, render_template, request, url_for
+
 from app import db
-from app.models.serveur import Serveur
+from app.auth.droits import GESTION, privilege_requis
+from app.choix_collecte import collecte
 from app.models.montage import MontageSuivi
-from app.collecte_factice import montages_disponibles, ServeurInjoignable
+from app.models.serveur import Serveur
 
 bp = Blueprint("montages", __name__, url_prefix="/montages")
 
 
+def trouver(serveur_id):
+    """Renvoie la machine demandée, ou une page 404."""
+    return db.session.get(Serveur, serveur_id) or abort(404)
+
+
 @bp.route("/")
+@privilege_requis(GESTION)
 def index():
-    """Affiche, pour la machine choisie, ses points suivis et ses points disponibles."""
-    serveurs = Serveur.liste()
+    """Affiche la liste des machines pour en choisir une."""
     serveur_id = request.args.get("serveur", type=int)
-    serveur = db.session.get(Serveur, serveur_id) if serveur_id else None
-    suivis, disponibles = [], []
-    if serveur:
-        suivis = MontageSuivi.de_serveur(serveur.id)
-        deja = {m.point for m in suivis}
-        try:
-            dispo = montages_disponibles(serveur.ip)
-        except ServeurInjoignable:
-            dispo = []
-        disponibles = [d for d in dispo if d["point"] not in deja]
-    return render_template("montages.html", serveurs=serveurs, serveur=serveur,
-                           suivis=suivis, disponibles=disponibles)
+    if serveur_id is not None:
+        return redirect(url_for("montages.machine", serveur_id=serveur_id))
+    return render_template("montages_choix.html", serveurs=Serveur.liste())
+
+
+@bp.route("/<int:serveur_id>")
+@privilege_requis(GESTION)
+def machine(serveur_id):
+    """Affiche les points suivis et les points disponibles de la machine."""
+    serveur = trouver(serveur_id)
+    outil = collecte()
+    injoignable = False
+    try:
+        disponibles = outil.montages_disponibles(serveur.ip)
+    except outil.ServeurInjoignable:
+        disponibles, injoignable = [], True
+    return render_template(
+        "montages.html", serveur=serveur, injoignable=injoignable,
+        suivis=MontageSuivi.de_serveur(serveur.id), disponibles=disponibles,
+        types={d["point"]: d["fs"] for d in disponibles})
 
 
 @bp.route("/<int:serveur_id>/ajouter", methods=["POST"])
+@privilege_requis(GESTION)
 def ajouter(serveur_id):
-    """Ajoute un point au suivi de la machine (sans message, comme demandé)."""
-    serveur = db.session.get(Serveur, serveur_id)
-    point = request.form.get("point", "").strip()
-    if serveur and point:
-        deja = db.session.query(MontageSuivi).filter_by(
-            serveur_id=serveur.id, point=point).first()
-        if not deja:
-            db.session.add(MontageSuivi(serveur_id=serveur.id, point=point))
-            db.session.commit()
-    return redirect(url_for("montages.index", serveur=serveur_id))
+    """Suit le point sélectionné, s'il existe vraiment sur la machine."""
+    serveur = trouver(serveur_id)
+    point = request.form.get("point", "")
+    if point:
+        outil = collecte()
+        try:
+            existants = [d["point"] for d in outil.montages_disponibles(serveur.ip)]
+        except outil.ServeurInjoignable:
+            existants = []
+        if point in existants:
+            MontageSuivi.ajoute(serveur.id, point)
+    return redirect(url_for("montages.machine", serveur_id=serveur.id))
 
 
-@bp.route("/<int:montage_id>/supprimer", methods=["POST"])
-def supprimer(montage_id):
-    """Retire un point du suivi (sans message)."""
-    m = db.session.get(MontageSuivi, montage_id)
-    serveur_id = m.serveur_id if m else request.args.get("serveur", type=int)
-    if m:
-        db.session.delete(m)
-        db.session.commit()
-    return redirect(url_for("montages.index", serveur=serveur_id))
+@bp.route("/<int:serveur_id>/supprimer", methods=["POST"])
+@privilege_requis(GESTION)
+def supprimer(serveur_id):
+    """Arrête de suivre le point sélectionné."""
+    serveur = trouver(serveur_id)
+    montage_id = request.form.get("montage", type=int)
+    if montage_id is not None:
+        MontageSuivi.retire(serveur.id, montage_id)
+    return redirect(url_for("montages.machine", serveur_id=serveur.id))

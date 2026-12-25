@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titre %}Points de montage{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour">
+    <h2>Points de montage</h2>
+    <p>Choisissez la machine dont vous voulez gérer les points de montage.</p>
+  </div>
+  <div class="dp-carte">
+    {% if serveurs %}
+    <form method="get" class="dp-form">
+      <label for="serveur">Machine</label>
+      <select id="serveur" name="serveur" size="{{ [[serveurs|length, 4]|max, 12]|min }}" class="dp-liste" required>
+        {% for s in serveurs %}<option value="{{ s.id }}">{{ s.nom }} - {{ s.ip }}</option>{% endfor %}
+      </select>
+      <button type="submit" class="dp-btn">Sélectionner</button>
+    </form>
+    {% else %}
+    <p>Aucune machine. Ajoutez-en d'abord dans <a href="{{ url_for('serveurs.index') }}">Machines</a>.</p>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,25 +1,43 @@
 {% extends "base.html" %}
 {% block titre %}Statistiques disque{% endblock %}
 {% block contenu %}
-  <div class="dp-bonjour"><h2>Statistiques disque</h2>
-    <p>Occupation des partitions récupérée sur les machines supervisées.</p>
+  <div class="dp-bonjour">
+    <h2>Statistiques disque</h2>
+    <p>Tailles en blocs de 1 Ko, lues à l'instant sur les machines · <a href="{{ url_for('stats.index') }}">choisir d'autres machines</a> · <a href="{{ url_for('stats.resultat', serveur=choisis) }}">actualiser</a></p>
   </div>
-  {% if not machines %}
-    <div class="dp-erreur" role="alert">⚠ Aucune machine configurée. Ajoutez-en dans « Machines ».</div>
-  {% else %}
-    <div class="dp-carte" style="padding:0;overflow:hidden">
-      <table class="dp-table">
-        <thead><tr><th>Machine</th><th>Point de montage</th><th>Total (Ko)</th><th>Utilisé</th><th>%</th><th>Libre</th><th>%</th></tr></thead>
-        <tbody>
-          {% for l in lignes %}
-            {% if l.injoignable %}
-              <tr class="dp-ligne-err"><td>{{ l.machine }}</td><td colspan="6">⚠ Injoignable</td></tr>
-            {% else %}
-              <tr><td>{{ l.machine }}</td><td>{{ l.point }}</td><td>{{ l.total }}</td><td>{{ l.utilises }}</td><td>{{ l.pct_utilises }} %</td><td>{{ l.libres }}</td><td>{{ l.pct_libres }} %</td></tr>
-            {% endif %}
+  <div class="dp-carte dp-carte-table">
+    <table class="dp-table">
+      <thead>
+        <tr>
+          <th scope="col">Machine</th><th scope="col">Point de montage</th>
+          <th scope="col" class="dp-nombre">Blocs</th>
+          <th scope="col" class="dp-nombre">Utilisés</th><th scope="col" class="dp-nombre">% utilisés</th>
+          <th scope="col" class="dp-nombre">Libres</th><th scope="col" class="dp-nombre">% libres</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in blocs %}
+          {% if b.injoignable %}
+          <tr class="dp-ligne-err"><th scope="row">{{ b.nom }}</th><td colspan="6">Injoignable : la machine {{ b.ip }} n'a pas répondu.</td></tr>
+          {% elif not b.points %}
+          <tr><th scope="row">{{ b.nom }}</th><td colspan="6">Aucun point de montage suivi.</td></tr>
+          {% endif %}
+          {% for l in b.lignes %}
+          <tr>
+            <th scope="row">{{ b.nom }}</th><td>{{ l.point }}</td>
+            <td class="dp-nombre">{{ l.total|milliers }}</td>
+            <td class="dp-nombre">{{ l.utilises|milliers }}</td>
+            <td class="dp-nombre"><progress max="100" value="{{ l.pct_utilises }}" aria-hidden="true"></progress> {{ l.pct_utilises }} %</td>
+            <td class="dp-nombre">{{ l.libres|milliers }}</td>
+            <td class="dp-nombre">{{ l.pct_libres }} %</td>
+          </tr>
           {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  {% endif %}
+          {% for p in b.non_montes %}
+          <tr class="dp-ligne-err"><th scope="row">{{ b.nom }}</th><td>{{ p }}</td><td colspan="5">Non monté sur la machine.</td></tr>
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="dp-note">Utilisés + libres peut faire moins de 100 % : ext2, ext3 et ext4 gardent quelques blocs réservés à root.</p>
 {% endblock %}

@@ -2,6 +2,7 @@
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import String
 from app import db
+from app.models.montage import MontageSuivi
 
 
 class Serveur(db.Model):
@@ -13,15 +14,34 @@ class Serveur(db.Model):
 
     @staticmethod
     def liste():
-        """Renvoie tous les serveurs."""
-        return Serveur.query.all()
+        """Renvoie toutes les machines, par ordre alphabétique."""
+        return Serveur.query.order_by(Serveur.nom).all()
 
     @staticmethod
     def existe(nom):
-        """Vrai si un serveur de ce nom existe déjà."""
-        return db.session.query(Serveur).filter_by(nom=nom).first() is not None
+        """Vrai si une machine de ce nom existe déjà."""
+        return Serveur.query.filter_by(nom=nom).first() is not None
 
     @staticmethod
-    def ip_existe(ip):
-        """Vrai si une machine utilise déjà cette adresse IP."""
-        return db.session.query(Serveur).filter_by(ip=ip).first() is not None
+    def par_ip(ip):
+        """Renvoie la machine qui utilise cette adresse, ou None."""
+        return Serveur.query.filter_by(ip=ip).first()
+
+    @staticmethod
+    def ajoute(nom, ip):
+        """Enregistre une nouvelle machine (données déjà vérifiées)."""
+        serveur = Serveur(nom=nom, ip=ip)
+        db.session.add(serveur)
+        db.session.commit()
+        return serveur
+
+    def change_ip(self, ip):
+        """Remplace l'adresse IP de la machine."""
+        self.ip = ip
+        db.session.commit()
+
+    def supprime(self):
+        """Efface la machine et ses points de montage suivis."""
+        MontageSuivi.query.filter_by(serveur_id=self.id).delete()
+        db.session.delete(self)
+        db.session.commit()

@@ -14,7 +14,7 @@ class Role(db.Model):
     @staticmethod
     def liste():
         """Renvoie tous les rôles."""
-        return Role.query.all()
+        return Role.query.order_by(Role.id).all()
 
     @staticmethod
     def a_privilege(role_id, n):

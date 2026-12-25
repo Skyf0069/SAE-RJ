@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% set textes = {
+  400: ("Formulaire refusé", "La page est restée ouverte trop longtemps ou la demande est incomplète. Revenez en arrière, rechargez la page et recommencez."),
+  403: ("Accès refusé", "Votre rôle ne permet pas d'ouvrir cette page. Demandez à un administrateur si vous en avez besoin."),
+  404: ("Page introuvable", "Cette page ou cet élément n'existe pas (ou plus)."),
+  500: ("Erreur interne", "L'application a rencontré un problème. Le détail est dans le journal du serveur.")} %}
+{% block titre %}{{ textes[code][0] }}{% endblock %}
+{% block contenu %}
+  <div class="dp-bonjour"><h2>{{ textes[code][0] }} ({{ code }})</h2></div>
+  <div class="dp-erreur" role="alert">{{ textes[code][1] }}</div>
+  <p><a href="{{ url_for('accueil.index') }}">Retour à l'accueil</a></p>
+{% endblock %}

@@ -3,37 +3,21 @@
 {% block contenu %}
   <div class="dp-bonjour">
     <h2>Machines</h2>
-    <p>Les serveurs supervisés (nom et adresse IP).</p>
-  </div>
-
-  <div class="dp-carte" style="margin-bottom:22px">
-    <h3 style="margin:0 0 12px">Ajouter une machine</h3>
-    <form method="post" action="{{ url_for('serveurs.ajouter') }}" class="dp-form-ligne">
-      <input type="text" name="nom" placeholder="Nom (ex. serveur1)" required>
-      <input type="text" name="ip" placeholder="Adresse IP (ex. 192.168.122.100)" required>
-      <button type="submit" class="dp-btn dp-btn-petit">Ajouter</button>
-    </form>
+    <p>Les serveurs suivis par l'application (nom d'hôte et adresse IP).</p>
   </div>
 
   {% if serveurs %}
-  <div class="dp-carte" style="padding:0;overflow:hidden">
+  <div class="dp-carte dp-carte-table">
     <table class="dp-table">
-      <thead><tr><th>Nom</th><th>Adresse IP</th><th>Modifier l'IP</th><th>Supprimer</th></tr></thead>
+      <thead><tr><th scope="col">Nom d'hôte</th><th scope="col">Adresse IP</th><th scope="col">Actions</th></tr></thead>
       <tbody>
         {% for s in serveurs %}
         <tr>
           <td>{{ s.nom }}</td>
           <td>{{ s.ip }}</td>
-          <td>
-            <form method="post" action="{{ url_for('serveurs.modifier', serveur_id=s.id) }}" class="dp-form-ligne">
-              <input type="text" name="ip" value="{{ s.ip }}" required>
-              <button type="submit" class="dp-btn dp-btn-petit">Modifier</button>
-            </form>
-          </td>
-          <td>
-            <form method="post" action="{{ url_for('serveurs.supprimer', serveur_id=s.id) }}">
-              <button type="submit" class="dp-btn dp-btn-petit dp-btn-danger">Supprimer</button>
-            </form>
+          <td class="dp-actions">
+            <a class="dp-btn dp-btn-petit" href="{{ url_for('serveurs.modifier', serveur_id=s.id) }}" aria-label="Modifier {{ s.nom }}">Modifier</a>
+            <a class="dp-btn dp-btn-petit dp-btn-danger" href="{{ url_for('serveurs.supprimer', serveur_id=s.id) }}" aria-label="Supprimer {{ s.nom }}">Supprimer</a>
           </td>
         </tr>
         {% endfor %}
@@ -41,6 +25,18 @@
     </table>
   </div>
   {% else %}
-  <div class="dp-carte"><p>Aucune machine pour l'instant. Ajoutez-en une ci-dessus.</p></div>
+  <div class="dp-carte"><p>Aucune machine pour l'instant. Ajoutez-en une ci-dessous.</p></div>
   {% endif %}
+
+  <div class="dp-carte">
+    <h3>Ajouter une machine</h3>
+    <form method="post" action="{{ url_for('serveurs.ajouter') }}" class="dp-form-ligne">
+      <input type="hidden" name="jeton" value="{{ jeton_formulaire() }}">
+      <label for="nom">Nom d'hôte</label>
+      <input type="text" id="nom" name="nom" maxlength="50" placeholder="serveur1" value="{{ saisie.nom if saisie }}" required>
+      <label for="ip">Adresse IP</label>
+      <input type="text" id="ip" name="ip" maxlength="15" placeholder="192.168.122.100" value="{{ saisie.ip if saisie }}" required>
+      <button type="submit" class="dp-btn dp-btn-petit">Ajouter</button>
+    </form>
+  </div>
 {% endblock %}
