@@ -6,6 +6,9 @@ Application **web d'administration** (Python, Flask, SQLAlchemy) qui affiche l'o
 
 | Fichier | Contenu |
 |---|---|
+| **[code/](code/)** | L'application (Flask, SQLAlchemy) et ses 86 tests · [guide du code](code/GUIDE-DU-CODE.md) |
+| **[installation/](installation/)** | Scripts : machine application (`application/`) et machines suivies (`serveur-suivi/`) |
+| **[guides/](guides/)** | À rendre : [guide d'installation](guides/guide-installation.pdf) et [guide d'utilisation](guides/guide-utilisation.pdf) (PDF et Markdown) |
 | [cahier-des-charges.md](cahier-des-charges.md) | Exigences du sujet et de l'équipe, numérotées |
 | [architecture.md](architecture.md) | Architecture calquée sur le TP3 de R309, modèle de données, SQLite ou MariaDB, interface entre les deux parties |
 | [repartition.md](repartition.md) · [repartition.csv](repartition.csv) | Tâches de chacun, à charge égale (pour HUBJ Teams) |

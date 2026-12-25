@@ -58,7 +58,7 @@ Pour qu'on voie qui fait quoi dans l'historique GitHub : **je préfixe mes commi
 
 J'ai créé **`SUIVI.md`** : on y note **chaque action** qu'on fait (même mini), et **chaque problème avec sa solution**. Pense à y ajouter tes actions avec le préfixe `[R]`, comme ça on garde toute la chronologie du projet. Merci !
 
-## Q5 (Rayane, 07/12/2026) · Trois détails du contrat de collecte à trancher ensemble
+## ✅ Q5 (Rayane, 07/12/2026) · Trois détails du contrat de collecte à trancher ensemble
 
 En montant la 1re VM (`serveur1--sae302`), trois points sont apparus. Le contrat (noms, paramètres, clés des dictionnaires) **ne change pas** ; c'est seulement la façon de calculer ou de lire certaines valeurs.
 
@@ -66,7 +66,10 @@ En montant la 1re VM (`serveur1--sae302`), trois points sont apparus. Le contrat
 2. **Calcul des pourcentages.** Sur la VM, pour `/data1` (ext4) : total 186 299, utilisés 51 264, disponibles 120 699. `df` affiche **30 %** (il calcule utilisés ÷ (utilisés + disponibles) et arrondit au-dessus, sans les ~5 % de blocs réservés à root). Ta factice calcule utilisés ÷ total = **27,5 %** et `pct_libres = 100 - pct_utilises`, ce qui suppose utilisés + libres = total, faux sur ext4. Je propose : `libres` = colonne « Disponible » de `df`, `pct_utilises = utilises / total × 100` et `pct_libres = libres / total × 100`, arrondis à 1 décimale comme ta factice (la somme peut alors faire moins de 100 % : la différence, ce sont les blocs réservés). D'accord, ou tu préfères reprendre le pourcentage de `df` ?
 3. **Une seule machine injoignable sur la page Statistiques.** Dans `stats/routes.py`, le `try` englobe toute la boucle : si une seule machine ne répond pas, toute la page affiche « aucun serveur n'a répondu », même si les autres marchent. Le contrat prévoit `ServeurInjoignable` pour afficher « injoignable » **sur la ligne** de la machine concernée. Peux-tu mettre le `try` autour de chaque machine ? (C'est ta partie, je n'y touche pas.)
 
-> R (Jonathan, ...) :
+> R (Jonathan, 25/12/2026) :
+> 1. **IP avec des zéros** : acceptée puis corrigée (`05` devient `5`) avant l'enregistrement. L'exemple vient du sujet, donc la refuser est risqué. La collecte ne reçoit jamais de zéro en trop.
+> 2. **Pourcentages** : d'accord avec toi, `libres` = colonne « Available » de `df`, et les deux pourcentages sont calculés sur le total. Testé avec tes valeurs de `/data1` : 27,5 % et 64,8 %.
+> 3. **Machine injoignable** : corrigé, chaque machine a son propre `try`, et elles sont interrogées en même temps.
 
 ## Note (Jonathan, 07/12/2026) · Rapports de session
 
@@ -81,3 +84,26 @@ J'ai posé nos questions à M. Würbel, voici ce qui nous concerne tous les deux
 - **Déploiement (R6)** : forme installable **libre** (script, paquet, Docker, au choix). La procédure **n'a pas** à tout provisionner : on peut documenter une **liste de prérequis** sur les serveurs supervisés (R8/R6).
 - **Livrables** : code + scripts d'installation + **guide d'installation** (ton R8) + **guide d'utilisation** (mon J9). L'architecture de test est seulement à **montrer** (pas à livrer).
 
+
+## Q6 (Jonathan, 25/12/2026) · J'ai écrit une version de travail de ta partie : tu la gardes, tu la changes ou tu la remplaces ?
+
+J'ai voulu tester l'application entière pendant les vacances. Il me fallait une vraie collecte et un installateur, donc j'en ai écrit une version. **Je n'ai modifié aucun de tes fichiers** et je n'ai pas pris le nom `collecte.py`. C'est ta partie, c'est toi qui la présentes : relis, corrige, ou mets la tienne.
+
+| Ta tâche | Ma version de travail | Pour mettre la tienne |
+|---|---|---|
+| R2, R3, R4 collecte | `code/app/collecte_ssh.py` | Dépose `code/app/collecte.py` et mets `STATS_COLLECTE=collecte` dans `.env` |
+| R5 installation de la base | `code/app/installation.py` (`creer-admin`, `etat`) | Modifie-la directement |
+| R6 déploiement | `installation/application/` (`installer.sh`, `linrj.service`, `desinstaller.sh`) | Modifie-les directement |
+| R7 tests | `code/tests/` (86 tests) | Ajoute les tiens |
+| R8 guide | `guides/guide-installation.md` | Modifie-le, puis `python guides/generer_guides.py` pour le PDF |
+
+J'ai aussi ajouté `installation/serveur-suivi/autoriser-collecte.sh` : comme ton `preparer-serveur.sh`, mais sans partitions de test, pour un vrai serveur. Il utilise ton `filtre.sh` sans le changer.
+
+**Vérifié** sur une maquette (Debian 12 vierge et 2 machines préparées avec tes scripts) : installation complète, ext4 et ext3 lus, machine éteinte, partition non montée, commandes interdites refusées par ton filtre. **Pas vérifié** : vfat monté (tu l'as déjà testé sur `serveur1`) et nos vraies VM.
+
+**Ce que j'attends de toi** :
+1. Ton avis sur le tableau ci-dessus.
+2. Les deux VM sur `réseau-qamu`, avec des **IP fixes** (ton problème du 08/12). Quelles adresses proposes-tu ?
+3. Un créneau pour l'essai commun sur les vraies VM, **avant le 08/01**.
+
+> R (Rayane, ...) :

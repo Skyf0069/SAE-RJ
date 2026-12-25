@@ -52,3 +52,18 @@
 - **Mise en service** : la procédure ne fait pas tout, une **liste de prérequis** est acceptée.
 - **Réseau (notre point principal)** : pour faire communiquer les VM dans une salle QamU, utiliser le réseau **`réseau-qamu`**, prévu pour ça. Doc : https://dud.univ-amu.fr/fr/qamu-creer-machines-dirnum-vm-perso-dont-vous-etes-administrateur#section-4.2 → **pas besoin de Tailscale ni de NAT/routage** : on attache les deux VM à ce réseau commun.
 - **Collecte** : approche SSH **validée**. **Pas de fréquence** : tout se fait **uniquement à la demande** (donc pas d'historique à stocker, lecture en direct à la consultation → répond aussi à Q19).
+
+## Choix faits le 25/12/2026, à confirmer (Jonathan, puis M. Würbel si besoin)
+
+J'ai avancé sans attendre. Voici les choix à relire, du plus important au moins important.
+
+| # | Choix fait | Pourquoi | À changer si |
+|---|---|---|---|
+| C1 | Le sujet appelle « identifiant » le **numéro** du compte (entier positif). C'est notre colonne `id`. Notre champ `identifiant` (texte, pour se connecter) est un **ajout** | Relu dans le sujet, section 3 : ma lecture du 16/12 était fausse | On veut coller au sujet mot pour mot : se connecter avec le `nom` et supprimer ce champ |
+| C2 | Une IP avec des zéros en trop (`205.110.05.117`, exemple du sujet) est **acceptée puis corrigée** en `205.110.5.117` | Le sujet s'en sert dans sa maquette, mais `010` peut être lu en octal | Le prof veut qu'elle soit refusée |
+| C3 | Une machine qui ne répond pas est **ajoutée quand même**, avec un avertissement (cahier des charges : refus) | Le sujet ne demande que le contrôle de l'IP ; le prof testera peut-être sans machine derrière | On préfère la refuser |
+| C4 | Montages lus dans `/etc/fstab` ; une partition déclarée mais non montée est signalée sur sa ligne (Q13) | Le sujet parle de `/etc/fstab` | Le prof veut les montages actifs |
+| C5 | Le tableau des machines garde nos boutons sur chaque ligne ; la page Montages suit la maquette (deux listes, `< Ajouter`, `Supprimer`) (Q21) | La règle « rien ne se passe sans sélection » n'a de sens qu'avec des listes | On veut reproduire aussi la maquette des machines |
+| C6 | Pas de HTTPS (Q23), noté comme limite dans le guide | Réseau de test | Le prof le demande |
+
+**Toujours sans réponse** : date du rendu et soutenance (Q7).

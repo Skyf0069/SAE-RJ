@@ -1,5 +1,30 @@
 # 📋 Suivi SAÉ 3.02 · LINRJ
 
+## 25/12/2026
+
+- **[J]** **Application complète**, écrite avec mon IA pendant la nuit du 24 au 25 ; je dois encore tout relire.
+- **[J]** **J3, J4** · Droits vérifiés sur chaque page (`auth/droits.py`, décorateur `privilege_requis`), page 403, menu grisé selon le rôle, message de bienvenue, page claire pour chaque erreur.
+- **[J]** **J8** · Statistiques : choix d'une ou plusieurs machines, blocs et pourcentages, machine injoignable ou partition non montée signalées sur leur ligne. Machines interrogées en même temps.
+- **[J]** **J6, J7 repris** pour suivre le sujet : page à part pour modifier l'IP, deux listes avec `< Ajouter` et `Supprimer` pour les montages.
+- **[J]** **J11 (bonus)** · Confirmation avant suppression, pas d'auto-suppression ni d'auto-rétrogradation, mot de passe de 8 caractères au moins, jeton CSRF, blocage après 5 échecs, session de 30 minutes, avertissement si une machine ne répond pas.
+- **[J]** **J10** · Vraie collecte par SSH (`collecte_ssh.py`), choisie avec `STATS_COLLECTE`. Version de travail : Rayane décide s'il la garde (Q6 dans `QUESTIONS-EQUIPE.md`).
+- **[J]** **Installation** · `installer.sh` (base, clé SSH, premier admin, service systemd), `desinstaller.sh`, `autoriser-collecte.sh`. Version de travail aussi.
+- **[J]** **Tests** · 86 tests automatiques, tous bons. Puis essai réel sur une maquette Docker : Debian 12 vierge pour l'application, 2 machines préparées avec les scripts de Rayane. Installation en 20 s, relance sans perte, désinstallation propre.
+- **[J]** **J9** · Guide d'installation et guide d'utilisation (Markdown et PDF) dans `guides/`. `GUIDE-DU-CODE.md` refait.
+- **[J]** Sites des profs relus : **impossible cette nuit**, les serveurs de l'université répondent « 503 ». À refaire.
+
+### ⚠ Problème (J, 25/12) · Le champ « identifiant » du sujet n'est pas ce que je croyais
+- **Problème** : le 16/12, j'ai ajouté un `identifiant` texte « comme le demande le sujet ». En relisant, l'identifiant du sujet est un **entier** : c'est notre colonne `id`.
+- **Solution** : le champ texte est gardé pour se connecter, mais c'est un **ajout**, noté comme tel (choix C1 dans `QUESTIONS.md`).
+
+### ⚠ Problème (J, 25/12) · Une base créée avant le 16/12 ne marche plus
+- **Problème** : la colonne `identifiant` n'existe pas dans une ancienne base (dont celle de `appli-linrj`). `create_all()` crée les tables manquantes, mais ne change pas une table existante.
+- **Solution** : sur la VM, la base ne contient que des essais. La supprimer, puis lancer `installer.sh` (guide d'installation, partie 7).
+
+### ⚠ Problème (J, 25/12) · vfat impossible à monter sur la maquette
+- **Problème** : le noyau de la machine d'essai ne connaît pas vfat (`unknown filesystem type`).
+- **Solution** : aucune ici, mais cela a permis de vérifier le cas « déclarée mais non montée ». vfat monté est à revoir sur les VM.
+
 ## 16/12/2026
 
 - **[J]** **Réponses du prof reçues** (mail). Rendu = code + scripts + guide d'install + guide d'utilisation ; forme installable libre ; architecture de test juste à montrer ; prérequis manuels acceptés ; collecte SSH validée, **à la demande** (pas de fréquence, pas d'historique). **Réseau : utiliser `réseau-qamu`** (réseau QamU prévu pour faire communiquer les VM) → plus besoin de Tailscale/NAT. Consigné dans `QUESTIONS.md` et note à Rayane dans `QUESTIONS-EQUIPE.md`. Reste ouvert : date exacte du rendu + soutenance (Q7).

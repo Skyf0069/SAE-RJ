@@ -1,4 +1,6 @@
-# 🏗️ Architecture (à valider en équipe)
+# 🏗️ Architecture
+
+> **25/12/2026** : l'application est écrite. Ce document garde la conception de départ ; l'état réel est dans [code/GUIDE-DU-CODE.md](code/GUIDE-DU-CODE.md) et [guides/](guides/). Base retenue : MariaDB.
 
 > Mise à jour du 04/12/2026 : on part **exactement de la structure du TP3 de R309** (version `app_produits/`, voir [sources/TP3_R309/](sources/TP3_R309/)). Le code ira par défaut dans un dossier `code/` (à créer) de ce dossier de SAÉ (à confirmer par Jonathan et Rayane).
 
